@@ -256,4 +256,151 @@ window.addEventListener("load", function() {
 </script>
 <script>window.__GIF_DATA__=JSON.parse(document.getElementById('gif-data').textContent);</script>
 <script>window.addEventListener("DOMContentLoaded",function(){var q=new URLSearchParams(location.search).get("q");if(q){var inp=document.getElementById("kw")||document.querySelector("input[type=search],input[type=text]");if(inp){inp.value=q;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));if(typeof resetAndRender==="function"){resetAndRender();}}}});</script>
+<style id="ltx-ux-anti-shift">
+.wall, #wall {
+  display: block !important;
+  column-gap: 0 !important;
+  gap: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+}
+.wall > *, #wall > * {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  display: inline-block !important;
+  width: 100% !important;
+  vertical-align: top !important;
+  font-size: 12px !important;
+  line-height: normal !important;
+}
+.wall img, #wall img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+</style>
+<script id="ltx-ux-smart-flow">
+(function(){
+  function getActKey(item) {
+    var t = String((item && item.title) || "");
+    var d = t.indexOf(" - ");
+    var act = "";
+    if (d >= 0) {
+      var r = t.substring(d + 3).trim();
+      var op = r.lastIndexOf("("), cp = r.lastIndexOf(")");
+      act = (op > 0 && cp > op) ? r.substring(0, op).trim() : r;
+    }
+    act = act.replace(/\(.*?\)/g, "").trim().toLowerCase();
+    if (!act) {
+      var m = t.match(/^([A-Z0-9]+-\d+)/i);
+      act = m ? m.toUpperCase() : t.slice(0, 12).toLowerCase();
+    }
+    return act;
+  }
+
+  function cryptoShuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var b = new Uint32Array(1);
+      window.crypto.getRandomValues(b);
+      var j = b % (i + 1);
+      var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+    }
+    return a;
+  }
+
+  function spreadNoAdjacent(list, initRecent) {
+    if (!list || list.length <= 1) return list ? list.slice() : [];
+    var pool = cryptoShuffle(list);
+    var res = [];
+    var recent = initRecent ? initRecent.slice(-5) : [];
+    while (pool.length > 0) {
+      var pickIdx = -1;
+      for (var gap = 3; gap >= 1; gap--) {
+        var ban = recent.slice(-gap);
+        for (var i = 0; i < pool.length; i++) {
+          var k = getActKey(pool[i]);
+          if (ban.indexOf(k) === -1) { pickIdx = i; break; }
+        }
+        if (pickIdx !== -1) break;
+      }
+      if (pickIdx === -1) pickIdx = 0;
+      var chosen = pool.splice(pickIdx, 1);
+      res.push(chosen);
+      recent.push(getActKey(chosen));
+      if (recent.length > 5) recent.shift();
+    }
+    return res;
+  }
+
+  window.addEventListener("load", function() {
+    var arr = (typeof GIF_DATA !== "undefined" && Array.isArray(GIF_DATA)) ? GIF_DATA :
+              ((typeof allData !== "undefined" && Array.isArray(allData)) ? allData :
+              ((typeof DATA !== "undefined" && Array.isArray(DATA)) ? DATA : null));
+
+    if (arr && arr.length > 0) {
+      var dates = [];
+      for (var i = 0; i < arr.length; i++) {
+        var dt = arr[i].date || arr[i].d || "";
+        if (dt && dt !== "unknown date" && dates.indexOf(dt) === -1) dates.push(dt);
+      }
+      dates.sort().reverse();
+      var latestDate = dates || "";
+
+      var todayList = [];
+      var restList = [];
+      for (var j = 0; j < arr.length; j++) {
+        var dVal = arr[j].date || arr[j].d || "";
+        if (latestDate && dVal === latestDate) todayList.push(arr[j]);
+        else restList.push(arr[j]);
+      }
+
+      var orderedToday = spreadNoAdjacent(todayList, []);
+      var tailRecent = orderedToday.slice(-5).map(getActKey);
+      var orderedRest = spreadNoAdjacent(restList, tailRecent);
+      var combined = orderedToday.concat(orderedRest);
+
+      arr.length = 0;
+      combined.forEach(function(it){ arr.push(it); });
+
+      if (typeof resetAndRender === "function") resetAndRender();
+    }
+  });
+})();
+</script>
+<style id="ltx-ux-feather-edge">
+.wall > *, #wall > * {
+  position: relative !important;
+  transition: transform 0.22s ease, filter 0.22s ease !important;
+}
+.wall > *::after, #wall > *::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+  box-shadow: inset 0 0 12px 3px rgba(255, 255, 255, 0.20) !important;
+  transition: box-shadow 0.22s ease !important;
+}
+.wall:hover > *:not(:hover), #wall:hover > *:not(:hover) {
+  filter: brightness(0.84) !important;
+}
+.wall > *:hover, #wall > *:hover {
+  z-index: 5 !important;
+  transform: scale(1.012) !important;
+}
+.wall > *:hover::after, #wall > *:hover::after {
+  box-shadow: inset 0 0 14px 4px rgba(255, 255, 255, 0.42), 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+}
+</style>
 </body></html>
