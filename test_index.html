@@ -254,6 +254,6 @@ window.addEventListener("load", function() {
   document.addEventListener("keyup", function() { setTimeout(syncJumpBar, 60); });
 });
 </script>
-<script>window.addEventListener("DOMContentLoaded",function(){var q=new URLSearchParams(location.search).get("q");if(q){var inp=document.querySelector("input[type=search],input[type=text],#searchInput,#q");if(inp){inp.value=q;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));}}});</script>
 <script>window.__GIF_DATA__=JSON.parse(document.getElementById('gif-data').textContent);</script>
+<script>window.addEventListener("DOMContentLoaded",function(){var q=new URLSearchParams(location.search).get("q");if(q){var inp=document.getElementById("kw")||document.querySelector("input[type=search],input[type=text]");if(inp){inp.value=q;inp.dispatchEvent(new Event("input",{bubbles:true}));inp.dispatchEvent(new Event("change",{bubbles:true}));if(typeof resetAndRender==="function"){resetAndRender();}}}});</script>
 </body></html>
