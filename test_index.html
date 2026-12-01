@@ -403,4 +403,65 @@ window.addEventListener("load", function() {
   box-shadow: inset 0 0 14px 4px rgba(255, 255, 255, 0.42), 0 8px 24px rgba(0, 0, 0, 0.65) !important;
 }
 </style>
+<style id="gg-s">
+#gg-m{display:none;position:fixed;inset:0;z-index:10000;background:rgba(5,8,15,.88);align-items:center;justify-content:center;padding:14px}
+.gg-c{background:#141923;color:#f1f5f9;border:1px solid #3b82f6;border-radius:16px;max-width:520px;width:100%;padding:20px;font-size:13.5px;line-height:1.65;box-shadow:0 20px 50px rgba(0,0,0,.75)}
+.gg-t{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700;margin:2px}
+</style>
+<div id="gg-m">
+  <div class="gg-c">
+    <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #263042;padding-bottom:8px;margin-bottom:10px">
+      <strong style="font-size:16px;color:#60a5fa">📖 動圖牆 (GIF Wall) 使用懶人包</strong>
+      <button id="gg-x" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer">✕</button>
+    </div>
+    <div style="color:#93c5fd;font-size:12px;margin-bottom:6px">👆 點擊圖片示範圖：
+      <span class="gg-t" style="background:#1e3a8a;color:#93c5fd">🔍 搜尋【番號/女優/片商】</span>
+      <span class="gg-t" style="background:#3730a3;color:#c7d2fe">🎞️ 切換全屏大圖</span>
+      <span class="gg-t" style="background:#166534;color:#bbf7d0">📁 直達雲端資料夾</span>
+      <span class="gg-t" style="background:#7f1d1d;color:#fecaca">❤️ 收藏</span>
+    </div>
+    <ol style="padding-left:18px;margin:8px 0 14px">
+      <li><b>極速篩選：</b>點擊頂部日期膠囊可切換指定日期，首頁預設將最新當日動圖隨機置頂且相同女優不連號。</li>
+      <li><b>全屏播放：</b>點擊任意 GIF 進入全屏燈箱模式，自動完整播放 1 個 Loop 後智能切換下一張。</li>
+      <li><b>批次收藏：</b>點愛心標記喜歡，點擊頂部 <code>ltxxx (數量)</code> 膠囊可一鍵匯出清單並過濾已收藏動圖。</li>
+      <li><b>直通片庫：</b>全屏模式下點擊「片庫」膠囊按鈕，即可一鍵跳轉總片庫搜尋該女優或番號完整影片。</li>
+    </ol>
+    <div style="text-align:right">
+      <button id="gg-o" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:6px 18px;font-weight:700;cursor:pointer">我知道了</button>
+    </div>
+  </div>
+</div>
+<script id="gg-j">
+(function(){
+  document.addEventListener("click", function(e){
+    var el = e.target;
+    while (el && el !== document.body) {
+      var txt = (el.textContent || "").trim();
+      if ((el.id === "gif-guide-btn" || el.id === "gg-b" || (txt.indexOf("使用懶人包") >= 0 && txt.length <= 20))) {
+        var m = document.getElementById("gg-m");
+        if (m) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          m.style.display = "flex";
+          return false;
+        }
+      }
+      el = el.parentElement;
+    }
+  }, true);
+
+  function bindClose(){
+    var m = document.getElementById("gg-m");
+    if (!m) return;
+    var x = document.getElementById("gg-x");
+    var o = document.getElementById("gg-o");
+    if (x) x.onclick = function(){ m.style.display = "none"; };
+    if (o) o.onclick = function(){ m.style.display = "none"; };
+    m.onclick = function(e){ if (e.target === m) m.style.display = "none"; };
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindClose);
+  else bindClose();
+})();
+</script>
 </body></html>
