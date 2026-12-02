@@ -424,7 +424,7 @@ window.addEventListener("load", function() {
       <li><b>極速篩選：</b>點擊頂部日期膠囊可切換指定日期，首頁預設將最新當日動圖隨機置頂且相同女優不連號。</li>
       <li><b>全屏播放：</b>點擊任意 GIF 進入全屏燈箱模式，自動完整播放 1 個 Loop 後智能切換下一張。</li>
       <li><b>批次收藏：</b>點愛心標記喜歡，點擊頂部 <code>ltxxx (數量)</code> 膠囊可一鍵匯出清單並過濾已收藏動圖。</li>
-      <li><b>直通片庫：</b>全屏模式下點擊「片庫」膠囊按鈕，即可一鍵跳轉總片庫搜尋該女優或番號完整影片。</li>
+      <li><b>直通片庫：</b>全屏模式下點擊「片庫」膠囊按鈕，即可一鍵跳轉總片庫搜尋該女優或番號完整影片。</li><li><b>雲端加密收藏：</b>點「💾 收藏備份」設定自訂代號與密碼，即可跨手機/電腦雲端合併同步，並支援代碼與檔案雙向還原。</li><li><b>一鍵偽裝模式：</b>點右上角「🛡️ Giphy」或按快捷鍵（預設 <code>Esc</code>，點旁側 <code>⌨️</code> 可自訂）瞬間切換為偽 GIPHY 首頁；點右下角版權字樣即可秒回動圖牆。</li>
     </ol>
     <div style="text-align:right">
       <button id="gg-o" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:6px 18px;font-weight:700;cursor:pointer">我知道了</button>
@@ -462,6 +462,258 @@ window.addEventListener("load", function() {
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindClose);
   else bindClose();
+})();
+</script>
+<div id="ltx-boss-bar" style="position:fixed;top:10px;right:12px;z-index:9998;display:flex;gap:4px;background:rgba(15,23,42,.82);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);border-radius:99px;padding:3px 7px">
+  <button id="ltx-boss-go" title="一鍵切換偽 Giphy 首頁" style="background:none;border:none;color:#38bdf8;font-size:13px;font-weight:700;cursor:pointer;padding:2px 5px">🛡️ Giphy</button>
+  <button id="ltx-boss-cfg" title="設定自訂快捷鍵或上傳 JPG" style="background:none;border:none;color:#94a3b8;font-size:12px;cursor:pointer;padding:2px 4px;border-left:1px solid rgba(255,255,255,.15)">⌨️</button>
+</div>
+<div id="ltx-boss-scr" style="display:none;position:fixed;inset:0;z-index:99999;background:#121212;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-y:auto">
+  <img id="ltx-boss-img" src="giphy_fake.jpg" style="display:none;width:100%;height:100%;object-fit:cover" onload="this.style.display='block';document.getElementById('ltx-boss-mock').style.display='none'">
+  <div id="ltx-boss-mock" style="max-width:1040px;margin:0 auto;padding:18px 24px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;font-size:28px;font-weight:900;letter-spacing:1.2px;color:#fff">
+          <span style="display:inline-block;width:22px;height:26px;border:3px solid #00ff99;border-right-color:#9933ff;border-bottom-color:#00ccff;border-top-color:#ffcc00;border-radius:2px"></span>GIPHY
+        </div>
+        <div style="display:flex;gap:18px;font-size:14px;font-weight:700;color:#fff">
+          <span>😊 Reactions ⌄</span><span>⊞ Categories ⌄</span><span>➕ Create</span><span>📢 Advertise</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700;color:#e2e8f0">
+        <span>👤 Log In</span><span>⋮ More</span>
+      </div>
+    </div>
+    <div style="display:flex;height:50px;margin-bottom:16px;border-radius:4px;overflow:hidden">
+      <input readonly value="@username to search channels" style="flex:1;background:#fff;color:#94a3b8;border:none;padding:0 18px;font-size:15px;outline:none">
+      <div style="width:58px;background:linear-gradient(135deg,#9933ff,#ff5599);display:flex;align-items:center;justify-content:center;font-size:22px">🔍</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:22px;overflow:hidden;flex-wrap:wrap">
+      <span style="background:#212121;border:1px solid #2e2e2e;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700"><b style="color:#00e5ff">↗</b> greatest showman</span>
+      <span style="background:#212121;border:1px solid #2e2e2e;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700"><b style="color:#00e5ff">↗</b> sore loser</span>
+      <span style="background:#212121;border:1px solid #2e2e2e;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700"><b style="color:#00e5ff">↗</b> nut</span>
+      <span style="background:#212121;border:1px solid #2e2e2e;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700"><b style="color:#00e5ff">↗</b> cat flower</span>
+      <span style="background:#212121;border:1px solid #2e2e2e;padding:7px 14px;border-radius:99px;font-size:13px;font-weight:700"><b style="color:#00e5ff">↗</b> kid rock</span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;color:#fff">
+        <span style="color:#00e5ff">↗</span> Trending Now
+      </div>
+      <div style="background:#212121;border-radius:99px;padding:3px;display:flex;gap:4px;font-size:13px;font-weight:700">
+        <span style="background:linear-gradient(90deg,#7c3aed,#9333ea);color:#fff;padding:5px 18px;border-radius:99px">GIFs</span>
+        <span style="color:#a1a1aa;padding:5px 16px">Stickers</span>
+        <span style="color:#a1a1aa;padding:5px 16px">Clips</span>
+      </div>
+    </div>
+    <div id="ltx-boss-grid" style="column-count:4;column-gap:12px"></div>
+  </div>
+  <a href="https://giphy.com" target="_blank" title="GIPHY" style="position:fixed;top:14px;left:max(24px,calc(50% - 496px));width:130px;height:36px;z-index:100001;cursor:pointer"></a><div id="ltx-boss-back" title="返回" style="position:fixed;right:10px;bottom:8px;z-index:100000;padding:8px 14px;color:rgba(255,255,255,.42);font-size:11px;cursor:pointer;user-select:none">© 2026 GIPHY, Inc.</div>
+  <input id="ltx-boss-file" type="file" accept="image/*" style="display:none">
+</div>
+
+<div id="ltx-bm" style="display:none;position:fixed;inset:0;z-index:10001;background:rgba(5,8,15,.88);align-items:center;justify-content:center;padding:14px">
+  <div style="background:#141923;color:#f1f5f9;border:1px solid #10b981;border-radius:16px;max-width:490px;width:100%;padding:18px;font-size:13px">
+    <div style="display:flex;justify-content:space-between;border-bottom:1px solid #263042;padding-bottom:8px;margin-bottom:10px">
+      <strong style="color:#34d399">💾 雲端與本機收藏備份中心 (已收藏 <span id="ltx-bc">0</span> 張)</strong>
+      <button onclick="document.getElementById('ltx-bm').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <input id="ltx-bkey" type="text" placeholder="1. 自訂代號 (例: vip888)" style="flex:1;min-width:110px;background:#0b0f17;color:#fde047;border:1px solid #334155;border-radius:8px;padding:7px 9px;font-size:12px;outline:none">
+      <input id="ltx-bpw" type="password" placeholder="2. 設定專屬密碼" style="flex:1;min-width:110px;background:#0b0f17;color:#38bdf8;border:1px solid #334155;border-radius:8px;padding:7px 9px;font-size:12px;outline:none">
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <button id="ltx-bksave" style="flex:1;padding:7px 10px;border-radius:8px;border:none;background:#d97706;color:#fff;font-weight:700;cursor:pointer">☁️ 雲端加密存檔</button>
+      <button id="ltx-bkload" style="flex:1;padding:7px 10px;border-radius:8px;border:none;background:#0284c7;color:#fff;font-weight:700;cursor:pointer">☁️ 雲端驗證合併讀取</button>
+    </div>
+    <textarea id="ltx-bt" style="width:100%;height:64px;background:#0b0f17;color:#a7f3d0;border:1px solid #263042;border-radius:8px;padding:8px;font-family:monospace;font-size:11px" placeholder="此處顯示 Base64 備份代碼；亦可貼上舊代碼或網址清單..."></textarea>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+      <button id="ltx-bcp" style="flex:1;min-width:85px;padding:7px 6px;border-radius:8px;border:none;background:#0d9488;color:#fff;font-weight:700;cursor:pointer">📋 複製代碼</button>
+      <button id="ltx-bap" style="flex:1;min-width:85px;padding:7px 6px;border-radius:8px;border:none;background:#4f46e5;color:#fff;font-weight:700;cursor:pointer">📥 套用代碼</button>
+      <button id="ltx-bsv" style="flex:1;min-width:85px;padding:7px 6px;border-radius:8px;border:none;background:#059669;color:#fff;font-weight:700;cursor:pointer">⬇️ 下載(.json)</button>
+      <label style="flex:1;min-width:85px;padding:7px 6px;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;text-align:center">⬆️ 舊檔還原<input id="ltx-bf" type="file" accept=".json,.txt" style="display:none"></label>
+    </div>
+    <div id="ltx-bmsg" style="margin-top:8px;font-size:12px;color:#fbbf24"></div>
+  </div>
+</div>
+<script id="ltx-bj">
+(function(){
+  var CLOUD_API = "https://script.google.com/macros/s/AKfycbzR7VSr0O7kSwy1IYl3wGTpKHLu75Cbnoi_4h5BjBHoV-xOFwgwMrYh8ZU51bCUHw/exec";
+  function getF(){
+    if(typeof favMap!=="undefined" && favMap){ return Object.keys(favMap).filter(function(k){return !!favMap[k];}); }
+    try{ var r=JSON.parse(localStorage.getItem(typeof FAV_KEY!=="undefined"?FAV_KEY:"gif_favs")||"{}"); return Array.isArray(r)?r:Object.keys(r).filter(function(k){return !!r[k];}); }catch(e){return [];}
+  }
+  function setF(a){
+    if(typeof favMap==="undefined") window.favMap={};
+    a.forEach(function(u){ if(u) favMap[u]=1; });
+    if(typeof saveFavs==="function") saveFavs();
+    else localStorage.setItem(typeof FAV_KEY!=="undefined"?FAV_KEY:"gif_favs",JSON.stringify(favMap));
+    if(typeof updateFavCountUI==="function") updateFavCountUI();
+    return getF();
+  }
+  function mkCode(l){ return l.length?btoa(unescape(encodeURIComponent(JSON.stringify(l.map(function(u){return u.split("/").pop().split("?")[0];}))))):""; }
+  function rest(s){
+    s=String(s||"").trim(); if(!s)return 0;
+    if(s.charAt(0)!=="["&&s.charAt(0)!=="{"&&s.indexOf("http")!==0&&s.indexOf("\n")===-1){ try{s=decodeURIComponent(escape(atob(s)));}catch(e){try{s=atob(s);}catch(e2){}} }
+    var arr=[]; try{ var p=JSON.parse(s); arr=Array.isArray(p)?p:(p.favs||p.items||Object.keys(p)); }catch(e){ arr=s.split(/[\r\n,\s]+/).filter(Boolean); }
+    var cat=(typeof DATA!=="undefined"?DATA:(typeof GIF_DATA!=="undefined"?GIF_DATA:[])), map={}, full={};
+    cat.forEach(function(x){ var u=String(x.url||""); if(u){ full[u]=u; map[u.split("/").pop().split("?")[0].toLowerCase()]=u; } });
+    var add=[], m=0;
+    arr.forEach(function(x){ var u=typeof x==="string"?x.trim():(x&&x.url?x.url.trim():""); if(!u)return; if(full[u]){add.push(full[u]);m++;}else{ var lf=u.split("/").pop().split("?")[0].toLowerCase(); if(map[lf]){add.push(map[lf]);m++;}else if(u.indexOf("http")===0){add.push(u);m++;} } });
+    setF(add); return m;
+  }
+  document.addEventListener("click",function(e){
+    var el=e.target;
+    while(el&&el!==document.body){
+      if(el.id==="ltx-bak-btn"||((el.textContent||"").indexOf("收藏備份")>=0&&(el.textContent||"").trim().length<=16)){
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        var l=getF(); document.getElementById("ltx-bc").textContent=l.length;
+        document.getElementById("ltx-bkey").value=localStorage.getItem("ltx_custom_bak_key")||"";
+        document.getElementById("ltx-bpw").value=localStorage.getItem("ltx_custom_bak_pw")||"";
+        document.getElementById("ltx-bt").value=mkCode(l);
+        document.getElementById("ltx-bmsg").textContent=""; document.getElementById("ltx-bm").style.display="flex"; return false;
+      }
+      el=el.parentElement;
+    }
+  },true);
+  document.getElementById("ltx-bksave").onclick=function(){
+    var k=document.getElementById("ltx-bkey").value.trim(), pw=document.getElementById("ltx-bpw").value.trim(), l=getF(), msg=document.getElementById("ltx-bmsg");
+    if(!k||!pw){msg.textContent="⚠️ 請同時輸入「自訂代號」與「專屬密碼」！";return;}
+    localStorage.setItem("ltx_custom_bak_key",k); localStorage.setItem("ltx_custom_bak_pw",pw);
+    msg.textContent="⏳ 正在加密驗證並同步至雲端代號【"+k+"】...";
+    fetch(CLOUD_API,{method:"POST",body:JSON.stringify({action:"save_fav",code:k,pass:pw,favs:l.map(function(u){return u.split("/").pop().split("?")[0];})})})
+      .then(function(r){return r.json();})
+      .then(function(res){
+        if(res && res.ok) msg.textContent="✅ 雲端加密存檔成功！已綁定密碼保護（"+l.length+" 張）！";
+        else msg.textContent="🛑 存檔失敗：" + ((res && res.err) || "密碼錯誤或權限不足");
+      })
+      .catch(function(){ msg.textContent="⚠️ 雲端連線異常，請檢查網路。"; });
+  };
+  document.getElementById("ltx-bkload").onclick=function(){
+    var k=document.getElementById("ltx-bkey").value.trim(), pw=document.getElementById("ltx-bpw").value.trim(), msg=document.getElementById("ltx-bmsg");
+    if(!k||!pw){msg.textContent="⚠️ 請同時輸入「代號」與「密碼」才能讀取！";return;}
+    localStorage.setItem("ltx_custom_bak_key",k); localStorage.setItem("ltx_custom_bak_pw",pw);
+    msg.textContent="⏳ 正在驗證密碼並從雲端合併讀取...";
+    fetch(CLOUD_API+"?action=load_fav&code="+encodeURIComponent(k)+"&pass="+encodeURIComponent(pw))
+      .then(function(r){return r.json();})
+      .then(function(res){
+        if(res && res.ok && Array.isArray(res.favs)){
+          var m=rest(JSON.stringify(res.favs));
+          document.getElementById("ltx-bc").textContent=getF().length;
+          msg.textContent="✅ 密碼驗證通過！已合併 "+m+" 張雲端收藏（總計："+getF().length+" 張）！刷新中...";
+          setTimeout(function(){location.reload();},900);
+        } else {
+          msg.textContent="🛑 讀取拒絕：" + ((res && res.err) || "代號不存在或密碼錯誤");
+        }
+      })
+      .catch(function(){ msg.textContent="⚠️ 雲端讀取失敗，請確認網路連線。"; });
+  };
+  document.getElementById("ltx-bcp").onclick=function(){ var b=document.getElementById("ltx-bt"); b.select(); navigator.clipboard?navigator.clipboard.writeText(b.value):document.execCommand("copy"); document.getElementById("ltx-bmsg").textContent="✅ 已複製備份代碼！"; };
+  document.getElementById("ltx-bap").onclick=function(){ var m=rest(document.getElementById("ltx-bt").value); if(m>0){ document.getElementById("ltx-bmsg").textContent="✅ 成功合併還原 "+m+" 筆！刷新中..."; setTimeout(function(){location.reload();},800); }else{ document.getElementById("ltx-bmsg").textContent="⚠️ 代碼無效"; } };
+  document.getElementById("ltx-bsv").onclick=function(){ var l=getF(), k=document.getElementById("ltx-bkey").value.trim()||"backup", a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify({key:k,count:l.length,code:mkCode(l),favs:l},null,2)],{type:"application/json"})); a.download="gif_fav_"+k+"_"+l.length+".json"; a.click(); document.getElementById("ltx-bmsg").textContent="✅ 已下載備份檔！"; };
+  document.getElementById("ltx-bf").onchange=function(ev){ var f=ev.target.files&&ev.target.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(re){ var m=rest(re.target.result); if(m>0){ document.getElementById("ltx-bmsg").textContent="✅ 載入 "+m+" 筆舊備份！刷新中..."; setTimeout(function(){location.reload();},800); } }; r.readAsText(f,"UTF-8"); };
+})();
+</script>
+<script id="ltx-boss-pro">
+(function(){
+  var SKEY = "ltx_boss_active";
+  function unlockSearchInput(){
+    var s = document.getElementById("ltx-boss-scr");
+    if(!s) return;
+    var inp = s.querySelector("input");
+    if(inp){
+      inp.removeAttribute("readonly");
+      inp.style.color = "#111827";
+      if(inp.value === "@username to search channels"){
+        inp.placeholder = "@username to search channels";
+        inp.value = "";
+      }
+    }
+  }
+  function renderFakeGrid(shuffle){
+    var g = document.getElementById("ltx-boss-grid");
+    if(!g) return;
+    var ids = ["QMHoU66sBXqqLqYvGO","a93jwI0wkWTQs","g01ZnwAUvutuK8GIQn","guufsF0Az3Lpu","3o7aTskHEUdgCQAXde","l3q2K5jinAlChoCLS","11sBLVxNs7v6WA","3oriO0OEd9QIDdllqo","xT0xeJpnrWC4XWblEk","9J7tdYltWyXIY","mlvseq9yvZhba","JIX9t2j0ZTN9S"];
+    var hs = ["220px","175px","215px","185px","195px","230px","210px","180px","205px","190px","225px","195px"];
+    if(shuffle){
+      for(var i=ids.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=ids[i]; ids[i]=ids[j]; ids[j]=t; }
+      for(var k=hs.length-1;k>0;k--){ var m=Math.floor(Math.random()*(k+1)); var th=hs[k]; hs[k]=hs[m]; hs[m]=th; }
+    }
+    g.innerHTML = "";
+    ids.forEach(function(id, idx){
+      var b = document.createElement("div");
+      b.style.cssText = "break-inside:avoid;margin-bottom:12px;height:" + hs[idx] + ";border-radius:6px;overflow:hidden;background:#1e293b";
+      var img = document.createElement("img");
+      img.referrerPolicy = "no-referrer";
+      img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
+      img.src = "https" + "://" + "media." + "giphy.com" + "/media/" + id + "/200w.gif";
+      img.onerror = function(){ this.parentElement.style.display = "none"; };
+      b.appendChild(img);
+      g.appendChild(b);
+    });
+  }
+  function setBoss(on, shuffle){
+    var s = document.getElementById("ltx-boss-scr");
+    if(!s) return;
+    unlockSearchInput();
+    if(on){
+      try { sessionStorage.setItem(SKEY, "1"); } catch(err){}
+      document.title = "GIPHY - Be Animated";
+      s.style.display = "block";
+      var g = document.getElementById("ltx-boss-grid");
+      renderFakeGrid(!!shuffle || !g || g.children.length === 0);
+    } else {
+      try { sessionStorage.removeItem(SKEY); } catch(err){}
+      s.style.display = "none";
+    }
+  }
+  unlockSearchInput();
+  try {
+    if(sessionStorage.getItem(SKEY) === "1"){
+      setBoss(true, false);
+    }
+  } catch(err){}
+  document.addEventListener("click", function(e){
+    if(e.target.closest("#ltx-boss-go")){ setBoss(true, false); return; }
+    if(e.target.closest("#ltx-boss-back")){ setBoss(false, false); return; }
+    if(e.target.closest("#ltx-boss-cfg")){
+      var k = localStorage.getItem("ltx_boss_key") || "Escape";
+      var nk = prompt("請輸入偽裝快捷鍵 (目前:" + k + "):", k);
+      if(nk && nk.trim()) localStorage.setItem("ltx_boss_key", nk.trim());
+      return;
+    }
+    var s = document.getElementById("ltx-boss-scr");
+    if(s && s.style.display === "block" && s.contains(e.target)){
+      if(!e.target.closest("input") && !e.target.closest("#ltx-boss-back")){
+        renderFakeGrid(true);
+      }
+    }
+  }, true);
+  document.addEventListener("keydown", function(e){
+    var s = document.getElementById("ltx-boss-scr");
+    if(s && s.style.display === "block" && e.key === "Enter" && e.target && e.target.tagName === "INPUT"){
+      e.preventDefault(); renderFakeGrid(true); return;
+    }
+    var k = (localStorage.getItem("ltx_boss_key") || "Escape").toLowerCase();
+    if(e.key && e.key.toLowerCase() === k){
+      if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") && (!s || !s.contains(e.target))){
+        return;
+      }
+      e.preventDefault(); e.stopImmediatePropagation();
+      var isOn = s && s.style.display === "block";
+      setBoss(!isOn, false);
+    }
+  }, true);
+  var lastTwoTap = 0;
+  document.addEventListener("touchstart", function(e){
+    if(e.touches && e.touches.length === 2){
+      var now = Date.now();
+      if(now - lastTwoTap < 800){
+        var s = document.getElementById("ltx-boss-scr");
+        setBoss(!(s && s.style.display === "block"), false);
+      }
+      lastTwoTap = now;
+    }
+  }, { passive: true });
 })();
 </script>
 </body></html>
