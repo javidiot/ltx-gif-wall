@@ -464,4 +464,106 @@ window.addEventListener("load", function() {
   else bindClose();
 })();
 </script>
+<div id="ltx-bm" style="display:none;position:fixed;inset:0;z-index:10001;background:rgba(5,8,15,.88);align-items:center;justify-content:center;padding:14px">
+  <div style="background:#141923;color:#f1f5f9;border:1px solid #10b981;border-radius:16px;max-width:490px;width:100%;padding:18px;font-size:13px">
+    <div style="display:flex;justify-content:space-between;border-bottom:1px solid #263042;padding-bottom:8px;margin-bottom:10px">
+      <strong style="color:#34d399">💾 雲端與本機收藏備份中心 (已收藏 <span id="ltx-bc">0</span> 張)</strong>
+      <button onclick="document.getElementById('ltx-bm').style.display='none'" style="background:none;border:none;color:#94a3b8;font-size:18px;cursor:pointer">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <input id="ltx-bkey" type="text" placeholder="1. 自訂代號 (例: vip888)" style="flex:1;min-width:110px;background:#0b0f17;color:#fde047;border:1px solid #334155;border-radius:8px;padding:7px 9px;font-size:12px;outline:none">
+      <input id="ltx-bpw" type="password" placeholder="2. 設定專屬密碼" style="flex:1;min-width:110px;background:#0b0f17;color:#38bdf8;border:1px solid #334155;border-radius:8px;padding:7px 9px;font-size:12px;outline:none">
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px">
+      <button id="ltx-bksave" style="flex:1;padding:7px 10px;border-radius:8px;border:none;background:#d97706;color:#fff;font-weight:700;cursor:pointer">☁️ 雲端加密存檔</button>
+      <button id="ltx-bkload" style="flex:1;padding:7px 10px;border-radius:8px;border:none;background:#0284c7;color:#fff;font-weight:700;cursor:pointer">☁️ 雲端驗證合併讀取</button>
+    </div>
+    <textarea id="ltx-bt" style="width:100%;height:64px;background:#0b0f17;color:#a7f3d0;border:1px solid #263042;border-radius:8px;padding:8px;font-family:monospace;font-size:11px" placeholder="此處顯示 Base64 備份代碼；亦可貼上舊代碼或網址清單..."></textarea>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+      <button id="ltx-bcp" style="flex:1;min-width:85px;padding:7px 6px;border-radius:8px;border:none;background:#0d9488;color:#fff;font-weight:700;cursor:pointer">📋 複製代碼</button>
+      <button id="ltx-bap" style="flex:1;min-width:85px;padding:7px 6px;border-radius:8px;border:none;background:#4f46e5;color:#fff;font-weight:700;cursor:pointer">📥 套用代碼</button>
+      <button id="ltx-bsv" style="flex:1;min-width:85px;padding:7px 6px;border-radius:8px;border:none;background:#059669;color:#fff;font-weight:700;cursor:pointer">⬇️ 下載(.json)</button>
+      <label style="flex:1;min-width:85px;padding:7px 6px;border-radius:8px;background:#2563eb;color:#fff;font-weight:700;cursor:pointer;text-align:center">⬆️ 舊檔還原<input id="ltx-bf" type="file" accept=".json,.txt" style="display:none"></label>
+    </div>
+    <div id="ltx-bmsg" style="margin-top:8px;font-size:12px;color:#fbbf24"></div>
+  </div>
+</div>
+<script id="ltx-bj">
+(function(){
+  var CLOUD_API = "https://script.google.com/macros/s/AKfycbzR7VSr0O7kSwy1IYl3wGTpKHLu75Cbnoi_4h5BjBHoV-xOFwgwMrYh8ZU51bCUHw/exec";
+  function getF(){
+    if(typeof favMap!=="undefined" && favMap){ return Object.keys(favMap).filter(function(k){return !!favMap[k];}); }
+    try{ var r=JSON.parse(localStorage.getItem(typeof FAV_KEY!=="undefined"?FAV_KEY:"gif_favs")||"{}"); return Array.isArray(r)?r:Object.keys(r).filter(function(k){return !!r[k];}); }catch(e){return [];}
+  }
+  function setF(a){
+    if(typeof favMap==="undefined") window.favMap={};
+    a.forEach(function(u){ if(u) favMap[u]=1; });
+    if(typeof saveFavs==="function") saveFavs();
+    else localStorage.setItem(typeof FAV_KEY!=="undefined"?FAV_KEY:"gif_favs",JSON.stringify(favMap));
+    if(typeof updateFavCountUI==="function") updateFavCountUI();
+    return getF();
+  }
+  function mkCode(l){ return l.length?btoa(unescape(encodeURIComponent(JSON.stringify(l.map(function(u){return u.split("/").pop().split("?")[0];}))))):""; }
+  function rest(s){
+    s=String(s||"").trim(); if(!s)return 0;
+    if(s.charAt(0)!=="["&&s.charAt(0)!=="{"&&s.indexOf("http")!==0&&s.indexOf("\n")===-1){ try{s=decodeURIComponent(escape(atob(s)));}catch(e){try{s=atob(s);}catch(e2){}} }
+    var arr=[]; try{ var p=JSON.parse(s); arr=Array.isArray(p)?p:(p.favs||p.items||Object.keys(p)); }catch(e){ arr=s.split(/[\r\n,\s]+/).filter(Boolean); }
+    var cat=(typeof DATA!=="undefined"?DATA:(typeof GIF_DATA!=="undefined"?GIF_DATA:[])), map={}, full={};
+    cat.forEach(function(x){ var u=String(x.url||""); if(u){ full[u]=u; map[u.split("/").pop().split("?")[0].toLowerCase()]=u; } });
+    var add=[], m=0;
+    arr.forEach(function(x){ var u=typeof x==="string"?x.trim():(x&&x.url?x.url.trim():""); if(!u)return; if(full[u]){add.push(full[u]);m++;}else{ var lf=u.split("/").pop().split("?")[0].toLowerCase(); if(map[lf]){add.push(map[lf]);m++;}else if(u.indexOf("http")===0){add.push(u);m++;} } });
+    setF(add); return m;
+  }
+  document.addEventListener("click",function(e){
+    var el=e.target;
+    while(el&&el!==document.body){
+      if(el.id==="ltx-bak-btn"||((el.textContent||"").indexOf("收藏備份")>=0&&(el.textContent||"").trim().length<=16)){
+        e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+        var l=getF(); document.getElementById("ltx-bc").textContent=l.length;
+        document.getElementById("ltx-bkey").value=localStorage.getItem("ltx_custom_bak_key")||"";
+        document.getElementById("ltx-bpw").value=localStorage.getItem("ltx_custom_bak_pw")||"";
+        document.getElementById("ltx-bt").value=mkCode(l);
+        document.getElementById("ltx-bmsg").textContent=""; document.getElementById("ltx-bm").style.display="flex"; return false;
+      }
+      el=el.parentElement;
+    }
+  },true);
+  document.getElementById("ltx-bksave").onclick=function(){
+    var k=document.getElementById("ltx-bkey").value.trim(), pw=document.getElementById("ltx-bpw").value.trim(), l=getF(), msg=document.getElementById("ltx-bmsg");
+    if(!k||!pw){msg.textContent="⚠️ 請同時輸入「自訂代號」與「專屬密碼」！";return;}
+    localStorage.setItem("ltx_custom_bak_key",k); localStorage.setItem("ltx_custom_bak_pw",pw);
+    msg.textContent="⏳ 正在加密驗證並同步至雲端代號【"+k+"】...";
+    fetch(CLOUD_API,{method:"POST",body:JSON.stringify({action:"save_fav",code:k,pass:pw,favs:l.map(function(u){return u.split("/").pop().split("?")[0];})})})
+      .then(function(r){return r.json();})
+      .then(function(res){
+        if(res && res.ok) msg.textContent="✅ 雲端加密存檔成功！已綁定密碼保護（"+l.length+" 張）！";
+        else msg.textContent="🛑 存檔失敗：" + ((res && res.err) || "密碼錯誤或權限不足");
+      })
+      .catch(function(){ msg.textContent="⚠️ 雲端連線異常，請檢查網路。"; });
+  };
+  document.getElementById("ltx-bkload").onclick=function(){
+    var k=document.getElementById("ltx-bkey").value.trim(), pw=document.getElementById("ltx-bpw").value.trim(), msg=document.getElementById("ltx-bmsg");
+    if(!k||!pw){msg.textContent="⚠️ 請同時輸入「代號」與「密碼」才能讀取！";return;}
+    localStorage.setItem("ltx_custom_bak_key",k); localStorage.setItem("ltx_custom_bak_pw",pw);
+    msg.textContent="⏳ 正在驗證密碼並從雲端合併讀取...";
+    fetch(CLOUD_API+"?action=load_fav&code="+encodeURIComponent(k)+"&pass="+encodeURIComponent(pw))
+      .then(function(r){return r.json();})
+      .then(function(res){
+        if(res && res.ok && Array.isArray(res.favs)){
+          var m=rest(JSON.stringify(res.favs));
+          document.getElementById("ltx-bc").textContent=getF().length;
+          msg.textContent="✅ 密碼驗證通過！已合併 "+m+" 張雲端收藏（總計："+getF().length+" 張）！刷新中...";
+          setTimeout(function(){location.reload();},900);
+        } else {
+          msg.textContent="🛑 讀取拒絕：" + ((res && res.err) || "代號不存在或密碼錯誤");
+        }
+      })
+      .catch(function(){ msg.textContent="⚠️ 雲端讀取失敗，請確認網路連線。"; });
+  };
+  document.getElementById("ltx-bcp").onclick=function(){ var b=document.getElementById("ltx-bt"); b.select(); navigator.clipboard?navigator.clipboard.writeText(b.value):document.execCommand("copy"); document.getElementById("ltx-bmsg").textContent="✅ 已複製備份代碼！"; };
+  document.getElementById("ltx-bap").onclick=function(){ var m=rest(document.getElementById("ltx-bt").value); if(m>0){ document.getElementById("ltx-bmsg").textContent="✅ 成功合併還原 "+m+" 筆！刷新中..."; setTimeout(function(){location.reload();},800); }else{ document.getElementById("ltx-bmsg").textContent="⚠️ 代碼無效"; } };
+  document.getElementById("ltx-bsv").onclick=function(){ var l=getF(), k=document.getElementById("ltx-bkey").value.trim()||"backup", a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify({key:k,count:l.length,code:mkCode(l),favs:l},null,2)],{type:"application/json"})); a.download="gif_fav_"+k+"_"+l.length+".json"; a.click(); document.getElementById("ltx-bmsg").textContent="✅ 已下載備份檔！"; };
+  document.getElementById("ltx-bf").onchange=function(ev){ var f=ev.target.files&&ev.target.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(re){ var m=rest(re.target.result); if(m>0){ document.getElementById("ltx-bmsg").textContent="✅ 載入 "+m+" 筆舊備份！刷新中..."; setTimeout(function(){location.reload();},800); } }; r.readAsText(f,"UTF-8"); };
+})();
+</script>
 </body></html>
