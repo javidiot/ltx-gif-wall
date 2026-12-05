@@ -618,3 +618,58 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
 })();
 </script>
 <script id="ltx-boss-bind">document.addEventListener("click",function(e){if(e.target.closest("#ltx-boss-go")){var s=document.getElementById("ltx-boss-scr");if(s){document.title="GIPHY - Be Animated";s.style.display="block";var g=document.getElementById("ltx-boss-grid");if(g&&!g.children.length)var g=document.getElementById("ltx-boss-grid");if(g&&!g.children.length){var ids=["0Xs5vNKTIQhHMFCj6N","BMxOZhVsESRIxnZIqB","pyzQbVG3lAiZzkDmEB","n6R7bbE1ac583EWf7w","ybnrXkdf8jAxIkMuwr","IxlGYFKS2R4zJhN0NU","u0fTwdR8nhFVAaRnI8","Zl7u48zLVFgLpRwq6f","ji6zzUZwNIuLS","lCWrapb1NB7HV66LHw","lKus3q9xoizGnaKUkv","X7Bckr1JaJS1opWTzO"],hs=["220px","175px","215px","185px","195px","230px","210px","180px","205px","190px","225px","195px"];ids.forEach(function(id,i){var b=document.createElement("div");b.style.cssText="break-inside:avoid;margin-bottom:12px;height:"+hs[i]+";border-radius:6px;overflow:hidden;background:#1e293b";var m=document.createElement("img");m.referrerPolicy="no-referrer";m.style.cssText="width:100%;height:100%;object-fit:cover;display:block";m.src="https:"+"//"+"://giphy.com"+id+"/200w.gif";b.appendChild(m);g.appendChild(b);});}}}else if(e.target.closest("#ltx-boss-back")){document.getElementById("ltx-boss-scr").style.display="none";}else if(e.target.closest("#ltx-boss-cfg")){var k=localStorage.getItem("ltx_boss_key")||"Escape";var nk=prompt("請輸入偽裝快捷鍵 (目前:"+k+"):",k);if(nk&&nk.trim())localStorage.setItem("ltx_boss_key",nk.trim());}},true);document.addEventListener("keydown",function(e){var k=(localStorage.getItem("ltx_boss_key")||"Escape").toLowerCase();if(e.key&&e.key.toLowerCase()===k&&!["INPUT","TEXTAREA"].includes((e.target||{}).tagName)){e.preventDefault();e.stopImmediatePropagation();var s=document.getElementById("ltx-boss-scr");if(s){var on=s.style.display==="block";s.style.display=on?"none":"block";if(!on)document.title="GIPHY - Be Animated";}}},true);</script>
+<style id="ltx-ui-polish-css">
+#ltx-boss-go{display:none !important;}
+.topbar{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;gap:5px !important;padding:8px 12px !important;}
+.topbar .search-box{flex:1 1 160px !important;min-width:140px !important;max-width:230px !important;}
+.topbar .btn,.topbar .sel{padding:5px 8px !important;font-size:12px !important;white-space:nowrap !important;flex-shrink:0 !important;}
+#ltx-boss-btn{margin-left:auto !important;display:inline-flex !important;align-items:center !important;gap:4px !important;white-space:nowrap !important;flex-shrink:0 !important;}
+#ltx-boss-cfg{display:inline-flex !important;align-items:center !important;white-space:nowrap !important;flex-shrink:0 !important;}
+#grid,.grid,.masonry,.masonry-col{gap:0px !important;padding:0px !important;margin:0px !important;}
+@media (min-width: 1024px){#grid:not(.list-view),.grid:not(.list-view){grid-template-columns:repeat(3,minmax(0,1fr)) !important;}}
+#grid .card,.grid .card{border:1px solid rgba(255,255,255,0.08) !important;border-radius:0px !important;margin:0px !important;padding:9px 11px !important;}
+#grid .card:hover,.grid .card:hover{border-color:rgba(244,63,94,0.55) !important;z-index:2;}
+#grid .card .actions,.grid .card .actions{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;gap:6px !important;}
+#grid .card .actions a.mini-btn,.grid .card .actions a.mini-btn{padding:4px 7px !important;white-space:nowrap !important;flex-shrink:0 !important;}
+#grid .card .actions .open-btn,.grid .card .actions .open-btn{display:inline-flex !important;align-items:center !important;width:auto !important;max-width:235px !important;white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;flex-shrink:0 !important;padding:4px 9px !important;}
+#ltx-copy-toast{position:fixed;bottom:22px;right:22px;background:rgba(24,24,27,0.95);color:#f8fafc;border:1px solid rgba(244,63,94,0.6);padding:7px 14px;border-radius:99px;font-size:12px;font-weight:600;z-index:99999;opacity:0;pointer-events:none;transition:opacity .2s ease;}
+</style>
+<script id="ltx-ui-polish">
+(function(){
+  function fillGiphyWall(){
+    var mk = document.getElementById("ltx-boss-mock");
+    if (!mk || mk.querySelector("img")) return;
+    var box = document.createElement("div");
+    box.style.cssText = "columns:4 210px;column-gap:12px;margin-top:14px;";
+    var ids = new Array(1,2,3,4,5,6,7,8,9,10,11,12,3,7,1,10,5,12,2,8);
+    box.innerHTML = ids.map(function(n){ return '<div style="break-inside:avoid;margin-bottom:12px;border-radius:6px;overflow:hidden;background:#1e1e1e"><img src="./boss_gifs/' + n + '.gif" loading="eager" style="width:100%;display:block"></div>'; }).join("");
+    mk.appendChild(box);
+  }
+  function stripLead(s){ return (s || "").replace(/^[\u2600-\u27BF\uD83C-\uDBFF\uDC00-\uDFFF\s\uFE0F]+/, "").trim(); }
+  function cleanAct(t){ var s = stripLead(t); if (!s || s.toLowerCase().indexOf("myfans") !== -1) return s; var r = s.replace(/\s+\d{2}-\d{1,2}-\d{1,2}$/, "").replace(/\s+(?:LTX|nomark|notme|4K|1080p).*$/i, "").replace(/\s+[A-Za-z][A-Za-z\s\.\-\(\)]+$/, "").trim(); return r.length >= 2 ? r : s; }
+  function toast(m){ var t = document.getElementById("ltx-copy-toast"); if (!t) { t = document.createElement("div"); t.id = "ltx-copy-toast"; document.body.appendChild(t); } t.textContent = m; t.style.opacity = "1"; clearTimeout(t._tm); t._tm = setTimeout(function(){ t.style.opacity = "0"; }, 1400); }
+  function run(){
+    fillGiphyWall();
+    var go = document.getElementById("ltx-boss-go"); if (go) { if (go.parentElement && go.parentElement.tagName === "SPAN" && go.parentElement.id !== "ltx-sort-bar") go.parentElement.remove(); else go.remove(); }
+    var tb = document.querySelector(".topbar"), sb = document.getElementById("ltx-sort-bar"), bCfg = document.getElementById("ltx-boss-cfg"), fav = document.getElementById("ltx-fav-btn");
+    var gd = Array.from(document.querySelectorAll("button, a")).find(function(e){ return e.textContent && e.textContent.indexOf("新手懶人包") !== -1; });
+    var bBtn = document.getElementById("ltx-boss-btn");
+    if (!bBtn && tb) { bBtn = document.createElement("button"); bBtn.id = "ltx-boss-btn"; bBtn.className = "btn"; bBtn.type = "button"; bBtn.innerHTML = "🛡️ Boss Mode"; bBtn.style.cssText = "background:#1e293b;border-color:#475569;color:#f8fafc;font-weight:700;"; bBtn.onclick = function(){ fillGiphyWall(); var m = document.getElementById("ltx-boss-scr"); if (m) m.style.display = "block"; }; }
+    if (tb) {
+      tb.querySelectorAll(".btn, a.btn").forEach(function(b){ if (b.id !== "ltx-boss-btn" && b.id !== "ltx-boss-cfg") { var t = b.textContent || ""; if (t.indexOf("清單") !== -1 || t.indexOf("分享") !== -1 || t.indexOf("GIF預覽") !== -1) { var c = stripLead(t); if (c && t !== c) b.textContent = c; } } });
+      if (bBtn) { if (bCfg && bCfg.parentElement === tb) { if (bBtn.nextSibling !== bCfg) tb.insertBefore(bBtn, bCfg); } else if (bBtn.parentElement !== tb) tb.appendChild(bBtn); }
+    }
+    if (sb) {
+      if (fav && fav.parentElement !== sb) { fav.style.marginLeft = "auto"; sb.appendChild(fav); }
+      if (gd && gd.parentElement !== sb) sb.appendChild(gd);
+      if (sb.previousElementSibling && sb.previousElementSibling.children.length > 5) { var r2 = sb.previousElementSibling; r2.style.setProperty("display","flex","important"); r2.style.setProperty("flex-wrap","nowrap","important"); r2.style.setProperty("overflow-x","auto","important"); r2.style.setProperty("scrollbar-width","none","important"); Array.from(r2.children).forEach(function(c){ c.style.setProperty("flex-shrink","0","important"); }); }
+    }
+    document.querySelectorAll("#grid .card .actions span, .grid .card .actions span, .grid .card .meta span").forEach(function(sp){ var t = sp.textContent || ""; if ((t.indexOf("GB") !== -1 || t.indexOf("MB") !== -1 || /\d{4}-\d{2}-\d{2}/.test(t)) && sp.children.length === 0) { var c = stripLead(t); if (c && t !== c) sp.textContent = c; } });
+    document.querySelectorAll("#grid .card .actions a.mini-btn, .grid .card .actions a.mini-btn").forEach(function(el){ var t = el.textContent || ""; if (t.indexOf("預覽") !== -1) { var c = stripLead(t); if (c && t !== c) el.textContent = c; } });
+    document.querySelectorAll("#grid .card .actions .open-btn, .grid .card .actions .open-btn").forEach(function(el){ if (!el.dataset.origLabel) el.dataset.origLabel = el.textContent.trim(); var sn = cleanAct(el.dataset.origLabel); if (el.textContent !== sn) el.textContent = sn; el.title = el.dataset.origLabel; });
+    document.querySelectorAll("#grid .card, .grid .card").forEach(function(card){ if (card.dataset.copyBound) return; card.dataset.copyBound = "1"; card.addEventListener("click", function(e){ if (e.target && (e.target.tagName === "A" || e.target.tagName === "BUTTON")) return; var m = (card.textContent || "").match(/\b([a-zA-Z0-9]+-\d+)\b/); if (m && navigator.clipboard) navigator.clipboard.writeText(m[1]).then(function(){ toast("已複製番號：" + m[1]); }).catch(function(){}); }); });
+  }
+  run(); setTimeout(run, 150); setTimeout(run, 600);
+  var gr = document.getElementById("grid") || document.querySelector(".grid"); if (gr && window.MutationObserver) new MutationObserver(run).observe(gr, { childList: true, subtree: true });
+})();
+</script>
