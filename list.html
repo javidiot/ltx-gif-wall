@@ -159,7 +159,7 @@ var on=!!favs[fn]; t.classList.toggle("faved", on); t.textContent=on?"❤️":"�
 if(onlyFav && !on) runFilter();
 }
 };
-function runFilter(){ if(window._ltxCustomSort){ sortBy="custom"; rndMode=false; }
+function runFilter(){ if(window._ltxCustomSort){ sortBy="custom"; rndMode=false; } if(window._ltxCustomSort){ sortBy="custom"; rndMode=false; }
 var kw=(qInput.value||"").trim().toLowerCase();
 curList=LIST.filter(function(x){
 if(onlyRecent && recentDates.indexOf(x.u)===-1) return false;
@@ -365,7 +365,8 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
 }).catch(function(){});
 </script>
 
-<style id="ltx-sort-style">body{background:#0d1017!important;color:#f1f5f9!important}#ltx-sort-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 14px;background:rgba(15,19,28,.95);border-bottom:1px solid #283042}.ltx-sbtn{background:#1c2230;color:#e2e8f0;border:1px solid #333c52;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}.ltx-sbtn:hover,.ltx-sbtn.active{background:#2563eb;color:#fff;border-color:#60a5fa;box-shadow:0 0 10px rgba(37,99,235,.4)}.ltx-fav-btn{margin-left:auto;background:#232838;color:#fcd34d;border:1px solid #474233}.ltx-fav-btn:hover{background:#d97706;color:#fff;border-color:#fbbf24}#grid{display:block!important;column-count:4!important;column-gap:9px!important;padding:12px 14px!important}@media(max-width:1200px){#grid{column-count:3!important}}@media(max-width:820px){#grid{column-count:2!important}}@media(max-width:500px){#grid{column-count:1!important}}#grid .card{position:relative!important;display:inline-flex!important;flex-direction:column!important;width:100%!important;min-height:0!important;height:auto!important;margin-bottom:9px!important;padding:9px 11px!important;gap:5px!important;background:linear-gradient(180deg,#181d28 0%,#141822 100%)!important;border:1px solid #2b3245!important;border-radius:9px!important;break-inside:avoid!important;page-break-inside:avoid!important;transition:border-color .18s,box-shadow .18s!important}#grid .card:hover{border-color:#5b8def!important;box-shadow:0 4px 16px rgba(15,23,42,.7)!important}#grid .card .c-top{padding-right:78px!important;margin:0!important;min-height:0!important}#grid .card .code{color:#ff7b9c!important;font-weight:700!important;letter-spacing:.3px!important}#grid .card .actress{color:#7dd3fc!important;font-weight:600!important}#grid .card .pub{position:absolute!important;top:8px!important;right:9px!important;max-width:74px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;margin:0!important;background:#232a3b!important;color:#cbd5e1!important;border:1px solid #384259!important;padding:2px 7px!important;border-radius:99px!important;font-size:10.5px!important;font-weight:600!important}#grid .card .title{color:#e2e8f0!important;min-height:0!important;height:auto!important;margin:2px 0!important;padding:0!important;line-height:1.42!important;-webkit-line-clamp:unset!important}#grid .card .c-bot{margin:0!important;padding-top:4px!important;border-top:1px solid #222938!important;min-height:0!important;height:auto!important}#grid .card .meta-tags .badge{background:#1f2636!important;color:#cbd5e1!important;border:1px solid #30394f!important}.topbar{flex-wrap:nowrap !important;gap:5px !important;padding:8px 10px !important;}.topbar .search-box{flex:1 1 150px !important;min-width:130px !important;max-width:230px !important;}.topbar .btn,.topbar .sel{padding:5px 8px !important;font-size:12px !important;white-space:nowrap !important;flex-shrink:0 !important;}#ltx-boss-btn,#ltx-boss-cfg{display:inline-flex !important;align-items:center !important;flex-shrink:0 !important;white-space:nowrap !important;}</style>
+
+<style id="ltx-sort-style">body{background:#0d1017!important;color:#f1f5f9!important}#ltx-sort-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 14px;background:rgba(15,19,28,.95);border-bottom:1px solid #283042}.ltx-sbtn{background:#1c2230;color:#e2e8f0;border:1px solid #333c52;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}.ltx-sbtn:hover,.ltx-sbtn.active{background:#2563eb;color:#fff;border-color:#60a5fa;box-shadow:0 0 10px rgba(37,99,235,.4)}.ltx-fav-btn{margin-left:auto;background:#232838;color:#fcd34d;border:1px solid #474233}.ltx-fav-btn:hover{background:#d97706;color:#fff;border-color:#fbbf24}#grid{display:block!important;column-count:4!important;column-gap:9px!important;padding:12px 14px!important}@media(max-width:1200px){#grid{column-count:3!important}}@media(max-width:820px){#grid{column-count:2!important}}@media(max-width:500px){#grid{column-count:1!important}}#grid .card{position:relative!important;display:inline-flex!important;flex-direction:column!important;width:100%!important;min-height:0!important;height:auto!important;margin-bottom:9px!important;padding:9px 11px!important;gap:5px!important;background:linear-gradient(180deg,#181d28 0%,#141822 100%)!important;border:1px solid #2b3245!important;border-radius:9px!important;break-inside:avoid!important;page-break-inside:avoid!important;transition:border-color .18s,box-shadow .18s!important}#grid .card:hover{border-color:#5b8def!important;box-shadow:0 4px 16px rgba(15,23,42,.7)!important}#grid .card .c-top{padding-right:78px!important;margin:0!important;min-height:0!important}#grid .card .code{color:#ff7b9c!important;font-weight:700!important;letter-spacing:.3px!important}#grid .card .actress{color:#7dd3fc!important;font-weight:600!important}#grid .card .pub{position:absolute!important;top:8px!important;right:9px!important;max-width:74px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;margin:0!important;background:#232a3b!important;color:#cbd5e1!important;border:1px solid #384259!important;padding:2px 7px!important;border-radius:99px!important;font-size:10.5px!important;font-weight:600!important}#grid .card .title{color:#e2e8f0!important;min-height:0!important;height:auto!important;margin:2px 0!important;padding:0!important;line-height:1.42!important;-webkit-line-clamp:unset!important}#grid .card .c-bot{margin:0!important;padding-top:4px!important;border-top:1px solid #222938!important;min-height:0!important;height:auto!important}#grid .card .meta-tags .badge{background:#1f2636!important;color:#cbd5e1!important;border:1px solid #30394f!important}</style>
 <script>(function(){
     function initBar(){
         if (document.getElementById('ltx-sort-bar')) return;
@@ -405,7 +406,7 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
                             var tmp = LIST[j]; LIST[j] = LIST[r]; LIST[r] = tmp;
                         }
                     }
-                    var qLst=new URLSearchParams(window.location.search).get("q");if(qLst&&document.getElementById("q")){document.getElementById("q").value=qLst;var cb=document.getElementById("clsBtn");if(cb)cb.style.display="inline-flex";}var qLst=new URLSearchParams(window.location.search).get("q");if(qLst&&document.getElementById("q")){document.getElementById("q").value=qLst;var cb=document.getElementById("clsBtn");if(cb)cb.style.display="inline-flex";}if (typeof runFilter === 'function') runFilter();
+                    if (typeof runFilter === 'function') runFilter();
                 }
             };
             bar.appendChild(b);
@@ -500,7 +501,6 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
       + '<li><b>📂 直連資源資料夾：</b>點擊卡片上嘅<b>資料夾標籤</b>即可直達 PikPak 對應目錄（單人專屬資料夾會直接標示女優名）。</li>'
       + '<li><b>⭐ 個人雲端收藏：</b>點擊卡片愛心加入收藏，可用右上角 <b>Sync ID</b> 跨手機／電腦同步清單。</li>'
       + '<li><b>🎞️ 動圖牆預覽：</b>點擊動圖牆右上角切換去動圖牆，睇中邊張 GIF 可一鍵跳轉對應番號。</li>'
- + '<li>📺 <b>一鍵偽裝老闆鍵</b>：點擊右上角 <code>Boss Mode</code> 按鈕、按 <code>Esc</code> 鍵，或手機雙指輕點螢幕兩下，0.1 秒瞬間切換為 GIPHY 首頁（按 <code>F5</code> 重整不穿幫，假搜尋框可打字洗牌）；點右下角 <code>返回</code> 或再按一次 <code>Esc</code> 即可恢復，點 <code>⚙️</code> 可自訂快捷鍵。</li>'
       + '</ul>'
       + '<div style="text-align:right;"><button id="ltx-help-ok" style="background:#2563eb;color:#fff;border:none;border-radius:8px;padding:6px 18px;font-weight:700;cursor:pointer;">明白晒 👍</button></div></div>';
     document.body.appendChild(modal);
@@ -511,8 +511,7 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
   }
   if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', initHelpModal); } else { initHelpModal(); }
 })();</script>
-<script id="ltx-gif-btns">(function(){var gSet=new Set(["390JAC-162","皆瀬あかり","ROYD-112","白桃はな","SDAB-051","竹内乃愛","WAAA-258","横宮七海","MIDE-498","七沢みあ","PIYO-026","日泉舞香","POW-041","STARS-454","青空ひかり","345SIMM-729","白川ゆず","CAWD-643","西元めいさ","CJOD-327","松本いちか","永瀬ゆい","KAWD-693","鈴木心春","NEOB-034","上坂めい","SMUK-074","STARS-841","WANZ-096","上原亜衣","WANZ-663","姫川ゆうな","MIDA-146","八木奈々","NAMH-046","浦上ひのり","MIAA-662","RGD-220","早乙女ルイ","CAWD-386","伊藤舞雪","山岸逢花","DV-1194","やまぐちりこ","Riko","Yamaguchi","CLOT-025","本田もも","MIDA-039","楓カレン","橋本ありな","ABF-304","鈴村あいり","HJMO-743","安西澪","桜井れあ","花守夏歩","PGD-470","冬月かえで","AJBD-0001","葵つかさ","MIFD-042","安藤かれん","MIAB-588","辻井ほのか","NHDTB-862","柏木こなつ","美雲そら","源川ゆずな","PPPE-163","藤森里穂","START-267","矢埜愛茉","MIDV-024","石川澪","Mio","Ishikawa","MIDV-322","三崎なな","IPZ-813","紗々原ゆり","MIDV-995","PFES-095","栗宮ふたば","NAMH-055","佐々波綾","MIDV-202","五芭","MIDV-243","ABS-162","春宮こころ","WAAA-704","新井リマ","釈アリス","IPZ-336","前田かおり","JUL-744","結城のの","BF-463","穂高結花","PRED-906","三好佑香","WAAA-098","花狩まい","XV-905","香澄のあ","MIDA-493","井上もも","IPZ-304","初音みのり","IPTD-950","IPZ-266","AKDLD-349","三池小春","小島みこ","小野坂ゆいか","RCTD-772","月見伊織","MUKC-020","SDTH-006","白石なずな","MIDE-612","伊東ちなみ","MXGS-346","吉沢明歩","SDNM-014","長谷川栞","SDNM-015","SDNM-017","ABW-187","涼森れむ","Remu","Suzumori","START-046","神木麗","ABW-087","PRWF-015","小松空","PRED-877","PRWF-014","MIDV-140","HRM-009","皆月ひかる","TUE-130","FJIN-159","小那海あや","HND-198","神木さやか","INU-047","咲夜由愛","河北彩花","saika","kawakita","Yua","Sakuya","HND-312","佐々木あき","Aki","Sasaki","NHDTC-257","あかね麗","もなみ鈴","九井スナオ","MIKR-118","TOBP-017","ローレン花恋","水戸かな","FNS-273","浜辺やよい","FSET-410","大槻ひびき","相沢恋","KTB-043","259LUXU-1892","響蓮","SDNM-256","坂井千晴","広瀬ひな","NGOD-128","吉根ゆりあ","FPRE-183","宝田もなみ","IPX-892","古川ほのか","START-290","SNOS-286","安達夕莉","MKZ-033","鈴原エミリ","SONE-531","三田真鈴","藤井有彩","SDMU-553","藤野もも花","児玉れな","三枝れい","美谷朱里","SNOS-404","IPZ-296","希志あいの","HMN-091","SNOS-192","紫堂るい","ABP-556","STARS-368","ABF-399","桜ゆの","川越にこ","MIMK-267","SNOS-484","START-184","本庄鈴","MSFH-040","吉永このみ","NHDTB-217","星奈あい","高杉麻里","栄川乃亜","PRWF-016","辰巳ゆい","DV-1484","ABS-139","DV-1422","ABP-523","北野のぞみ","SDAB-047","CAWD-721","小坂七香","IPX-979","加美杏奈","SSNI-716","天使もえ","IPZ-036","XV-896","HUBLK-051","咲野瑞希","天晴乃愛","松井日奈子","桐香ゆうり","SDAM-039","ABP-525","SDNM-016","MIDE-158","明里つむぎ","Tsumugi","Akari","AVOP-001","希島あいり","希美まゆ","MUKC-017","KAWD-659","さくらゆら","Sakura","Yura","IPZZ-037","KAWD-722","SOE-312","桐原エリカ","TEAM-060","平川みな","TAAK-006","中山ふみか","DLDSS-467","三葉ちはる","SSNI-765","新名あみん","今永さな","松永さな","SDAB-045","PGD-568","秋吉ひな","妃悠愛","ABW-043","IPTD-991","ABF-400","瀧本雫葉","START-034","MVSD-710","彩月七緒","SSIS-106","miru","SDAB-049","ABF-391","PGD-338","ほしのみゆ","星野美優","SONE-052","SUPD-118","美波なみ","DLDSS-493","START-135","小湊よつ葉","PRED-365","香椎花乃","SONE-948","白上咲花","HMN-831","香水じゅん","MIDV-183","五十嵐清華","涼川絢音","工藤美紗","SDNM-086","渡辺由梨香","MIDA-812","平野楓","IPX-403","岬ななみ","竹内夏希","SNOS-439","村上悠華","SONE-280","SGKX-021","SGA-062","桜川とう美","Tohmi","Ohkawa","MIDV-236","DASD-539","有坂深雪","MIDE-492","西宮このみ","SONE-556","乃坂ひより","新川愛七","IPX-545","二葉エマ","KAWD-357","遠藤ななみ","Nanami","Endo","NITR-139","PRWF-017","MIDA-458","輝星きら","UPSM-047","麻倉憂","Yuu","Asakura","白峰ミウ","新ありな","西宮ゆめ","清野咲","希望みう","七嶋舞","ABF-306","ABF-389","紗倉まな","KAWD-692","MIAA-525","save","架乃ゆら","unknown","date","NSFS-039","佐伯由美香","MIDA-853","神宮寺ナオ"].map(function(s){return s.toLowerCase();}));function scan(){document.querySelectorAll("#grid .card").forEach(function(c){if(c.dataset.gDone)return;c.dataset.gDone="1";var ce=c.querySelector(".code");var aes=c.querySelectorAll(".actress");var hit="";if(ce&&gSet.has(ce.textContent.trim().toLowerCase())){hit=ce.textContent.trim();}else{for(var i=0;i<aes.length;i++){var t=aes[i].textContent.trim();if(t&&gSet.has(t.toLowerCase())){hit=t;break;}}}if(hit){var mb=Array.prototype.slice.call(c.querySelectorAll(".actions a.mini-btn")).find(function(el){return el.textContent.indexOf("預覽")>=0;});if(mb){mb.textContent="🎬 GIF預覽";mb.href="index.html?q="+encodeURIComponent(hit);mb.style.background="rgba(139,92,246,0.24)";mb.style.borderColor="rgba(196,181,253,0.55)";mb.style.color="#ede9fe";mb.style.fontWeight="700";}}});}var gEl=document.getElementById("grid");if(gEl)new MutationObserver(scan).observe(gEl,{childList:true});setTimeout(scan,150);var qL=new URLSearchParams(location.search).get("q");if(qL&&document.getElementById("q")){document.getElementById("q").value=qL;var cb=document.getElementById("clsBtn");if(cb)cb.style.display="inline-flex";if(typeof runFilter==="function")runFilter();}})();</script>
-
+<script id="ltx-boss-mount">window.addEventListener("load",function(){setTimeout(function(){var b=Array.from(document.querySelectorAll("button,a,span")).find(function(e){return e.textContent.indexOf("新手懶人包")>=0;});var s=document.createElement("span");s.id="ltx-boss-bar";s.style.cssText="display:inline-flex;align-items:center;gap:4px;background:rgba(15,23,42,.9);border:1px solid rgba(56,189,248,.45);border-radius:99px;padding:3px 9px;margin-left:6px;vertical-align:middle";s.innerHTML='<button id="ltx-boss-go" style="background:none;border:none;color:#38bdf8;font-size:12px;font-weight:700;cursor:pointer;padding:1px 4px">🛡️ Giphy</button><button id="ltx-boss-cfg" style="background:none;border:none;color:#94a3b8;font-size:11px;cursor:pointer;padding:1px 4px;border-left:1px solid rgba(255,255,255,.15)">⌨️</button>';if(b&&b.parentNode)b.parentNode.insertBefore(s,b.nextSibling);else{s.style.position="fixed";s.style.bottom="12px";s.style.left="12px";s.style.zIndex="9998";document.body.appendChild(s);}},300);});</script>
 <div id="ltx-boss-scr" style="display:none;position:fixed;inset:0;z-index:99999;background:#121212;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;overflow-y:auto">
   <img id="ltx-boss-img" src="giphy_fake.jpg" style="display:none;width:100%;height:100%;object-fit:cover" onload="this.style.display='block';document.getElementById('ltx-boss-mock').style.display='none'">
   <div id="ltx-boss-mock" style="max-width:1040px;margin:0 auto;padding:18px 24px">
@@ -555,207 +554,70 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
   <a href="https://giphy.com" target="_blank" title="GIPHY" style="position:fixed;top:14px;left:max(24px,calc(50% - 496px));width:130px;height:36px;z-index:100001;cursor:pointer"></a><div id="ltx-boss-back" title="返回" style="position:fixed;right:10px;bottom:8px;z-index:100000;padding:8px 14px;color:rgba(255,255,255,.42);font-size:11px;cursor:pointer;user-select:none">© 2026 GIPHY, Inc.</div>
   <input id="ltx-boss-file" type="file" accept="image/*" style="display:none">
 </div>
-<script id="ltx-boss-pro">
+<script id="ltx-boss-js">
 (function(){
-  var SKEY = "ltx_boss_active";
-  var KSTORE = "ltx_boss_key";
-  var isCapturing = false;
-
-  function unlockSearchInput(){
-    var s = document.getElementById("ltx-boss-scr");
-    if(!s) return;
-    var inp = s.querySelector("input");
-    if(inp){
-      inp.removeAttribute("readonly");
-      inp.style.color = "#111827";
-      if(inp.value === "@username to search channels"){
-        inp.placeholder = "@username to search channels";
-        inp.value = "";
-      }
-    }
-  }
-
-  function renderFakeGrid(shuffle){
+  var origTitle = document.title;
+  var savedJpg = localStorage.getItem("ltx_boss_jpg");
+  if (savedJpg) { var im = document.getElementById("ltx-boss-img"); im.src = savedJpg; }
+  var GIPHY_SAMPLES = [
+{ id: "0Xs5vNKTIQhHMFCj6N", h: "220px", bg: "#1e293b,#334155" },
+{ id: "BMxOZhVsESRIxnZIqB", h: "175px", bg: "#1e293b,#334155" },
+{ id: "pyzQbVG3lAiZzkDmEB", h: "215px", bg: "#1e293b,#334155" },
+{ id: "n6R7bbE1ac583EWf7w", h: "185px", bg: "#1e293b,#334155" },
+{ id: "ybnrXkdf8jAxIkMuwr", h: "195px", bg: "#1e293b,#334155" },
+{ id: "IxlGYFKS2R4zJhN0NU", h: "230px", bg: "#1e293b,#334155" },
+{ id: "u0fTwdR8nhFVAaRnI8", h: "210px", bg: "#1e293b,#334155" },
+{ id: "Zl7u48zLVFgLpRwq6f", h: "180px", bg: "#1e293b,#334155" },
+{ id: "ji6zzUZwNIuLS", h: "205px", bg: "#1e293b,#334155" },
+{ id: "lCWrapb1NB7HV66LHw", h: "190px", bg: "#1e293b,#334155" },
+{ id: "lKus3q9xoizGnaKUkv", h: "225px", bg: "#1e293b,#334155" },
+{ id: "X7Bckr1JaJS1opWTzO", h: "195px", bg: "#1e293b,#334155" }
+];
+  var gridBuilt = false;
+  function buildGiphyGrid(){
+    if (gridBuilt) return; gridBuilt = true;
     var g = document.getElementById("ltx-boss-grid");
-    if(!g) return;
-    var ids = ["sIIhZliB2A2Mx","QMHoU66sBXqqLqYvGO","a93jwI0wkWTQs","g01ZnwAUvutuK8GIQn","guufsF0Az3Lpu","3o7aTskHEUdgCQAXde","l3q2K5jinAlChoCLS","11sBLVxNs7v6WA","5GoVLqeAOo6PK","3oriO0OEd9QIDdllqo","xT0xeJpnrWC4XWblEk","9J7tdYltWyXIY"];
-    var hs  = ["220px","175px","210px","185px","165px","230px","210px","180px","205px","190px","225px","195px"];
-    if(shuffle){
-      for(var i=ids.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=ids[i]; ids[i]=ids[j]; ids[j]=t; }
-      for(var k=hs.length-1;k>0;k--){ var m=Math.floor(Math.random()*(k+1)); var th=hs[k]; hs[k]=hs[m]; hs[m]=th; }
-    }
-    g.innerHTML = "";
-    ids.forEach(function(id, idx){
-      var b = document.createElement("div");
-      b.style.cssText = "break-inside:avoid;margin-bottom:12px;height:" + hs[idx] + ";border-radius:6px;overflow:hidden;background:#1e293b";
+    var host = "media" + "." + "giphy" + "." + "com";
+    GIPHY_SAMPLES.forEach(function(item){
+      var box = document.createElement("div");
+      box.style.cssText = "break-inside:avoid;margin-bottom:12px;height:" + item.h + ";border-radius:6px;overflow:hidden;background:linear-gradient(135deg," + item.bg + ")";
       var img = document.createElement("img");
       img.referrerPolicy = "no-referrer";
       img.style.cssText = "width:100%;height:100%;object-fit:cover;display:block";
-      img.src = "./boss_gifs/" + ((idx % 12) + 1) + ".gif";
+      img.src = "https" + "://" + host + "/media/" + item.id + "/200w.gif";
       img.onerror = function(){ this.parentElement.style.display = "none"; };
-      b.appendChild(img);
-      g.appendChild(b);
+      box.appendChild(img); g.appendChild(box);
     });
   }
-
-  function setBoss(on, shuffle){
-    var s = document.getElementById("ltx-boss-scr");
-    if(!s) return;
-    unlockSearchInput();
-    if(on){
-      try { sessionStorage.setItem(SKEY, "1"); } catch(err){}
-      document.title = "GIPHY - Be Animated";
-      s.style.display = "block";
-      var g = document.getElementById("ltx-boss-grid");
-      renderFakeGrid(shuffle || !g || g.children.length === 0);
-    } else {
-      try { sessionStorage.removeItem(SKEY); } catch(err){}
-      s.style.display = "none";
-    }
-  }
-
-  function formatCombo(e){
-    var mods = [];
-    if(e.ctrlKey) mods.push("Ctrl");
-    if(e.altKey) mods.push("Alt");
-    if(e.shiftKey) mods.push("Shift");
-    if(e.metaKey) mods.push("Meta");
-    var raw = e.key || "";
-    if(["Control","Alt","Shift","Meta"].indexOf(raw) >= 0) return mods.join("+") + "+...";
-    var mainKey = raw === " " ? "Space" : (raw.length === 1 ? raw.toUpperCase() : raw);
-    mods.push(mainKey);
-    return mods.join("+");
-  }
-
-  function matchCombo(e, savedStr){
-    var target = (savedStr || "Escape").trim();
-    if(target.indexOf("+") < 0){
-      return !e.ctrlKey && !e.altKey && !e.metaKey && (e.key || "").toLowerCase() === target.toLowerCase();
-    }
-    var parts = target.split("+");
-    var wantMain = parts.pop().toLowerCase();
-    var wantCtrl = parts.indexOf("Ctrl") >= 0;
-    var wantAlt = parts.indexOf("Alt") >= 0;
-    var wantShift = parts.indexOf("Shift") >= 0;
-    var wantMeta = parts.indexOf("Meta") >= 0;
-    var curMain = (e.key === " " ? "space" : (e.key || "").toLowerCase());
-    return e.ctrlKey === wantCtrl && e.altKey === wantAlt && e.shiftKey === wantShift && e.metaKey === wantMeta && curMain === wantMain;
-  }
-
-  function openKeyModal(){
-    var old = document.getElementById("ltx-key-modal");
-    if(old) old.remove();
-    isCapturing = true;
-    var curKey = localStorage.getItem(KSTORE) || "Escape";
-    var pendingKey = curKey;
-
-    var ov = document.createElement("div");
-    ov.id = "ltx-key-modal";
-    ov.style.cssText = "position:fixed;inset:0;z-index:100001;background:rgba(0,0,0,0.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,sans-serif";
-    ov.innerHTML = '<div style="background:#0f172a;border:1px solid #334155;border-radius:14px;padding:18px 20px;max-width:340px;width:100%;color:#f8fafc;box-shadow:0 20px 40px rgba(0,0,0,0.6);text-align:center">'
-      + '<div style="font-size:15px;font-weight:700;margin-bottom:6px">⌨️ Boss Mode 快捷鍵捕捉</div>'
-      + '<div style="font-size:12px;color:#94a3b8;margin-bottom:12px">請直接按下你要設定的單鍵或組合鍵<br>(例如 Esc、Alt+Q、Ctrl+Shift+X)</div>'
-      + '<div id="ltx-key-box" style="background:#1e293b;border:2px dashed #38bdf8;border-radius:10px;padding:12px;font-size:18px;font-weight:800;color:#38bdf8;letter-spacing:0.5px;margin-bottom:14px">' + curKey + '</div>'
-      + '<div style="display:flex;gap:8px;justify-content:center">'
-      + '<button id="ltx-key-reset" style="background:#334155;color:#e2e8f0;border:none;border-radius:8px;padding:7px 11px;font-size:12px;cursor:pointer">恢復預設 (Esc)</button>'
-      + '<button id="ltx-key-save" style="background:#0284c7;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-size:12px;font-weight:700;cursor:pointer">確定儲存</button>'
-      + '<button id="ltx-key-cancel" style="background:transparent;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer">取消</button>'
-      + '</div></div>';
-    document.body.appendChild(ov);
-
-    var box = document.getElementById("ltx-key-box");
-    function cleanup(){ isCapturing = false; document.removeEventListener("keydown", capHandler, true); ov.remove(); }
-    function capHandler(ev){
-      ev.preventDefault();
-      ev.stopPropagation();
-      var combo = formatCombo(ev);
-      box.textContent = combo;
-      if(combo.indexOf("...") < 0){
-        pendingKey = combo;
-        box.style.borderColor = "#22c55e";
-        box.style.color = "#4ade80";
-      } else {
-        box.style.borderColor = "#f59e0b";
-        box.style.color = "#fbbf24";
-      }
-    }
-    document.addEventListener("keydown", capHandler, true);
-    document.getElementById("ltx-key-reset").onclick = function(){
-      pendingKey = "Escape";
-      box.textContent = "Escape";
-      box.style.borderColor = "#22c55e";
-      box.style.color = "#4ade80";
-    };
-    document.getElementById("ltx-key-save").onclick = function(){
-      localStorage.setItem(KSTORE, pendingKey);
-      cleanup();
-    };
-    document.getElementById("ltx-key-cancel").onclick = cleanup;
-  }
-
-  unlockSearchInput();
-  try {
-    if(sessionStorage.getItem(SKEY) === "1") setBoss(true, false);
-  } catch(err){}
-
-  document.addEventListener("click", function(e){
-    if(e.target.closest("#ltx-boss-go")){ setBoss(true, false); return; }
-    if(e.target.closest("#ltx-boss-back")){ setBoss(false, false); return; }
-    if(e.target.closest("#ltx-boss-cfg")){ openKeyModal(); return; }
-    var s = document.getElementById("ltx-boss-scr");
-    if(s && s.style.display === "block" && s.contains(e.target)){
-      if(!e.target.closest("input") && !e.target.closest("#ltx-boss-back")){
-        renderFakeGrid(true);
-      }
-    }
-  }, true);
-
+  function getKey(){ return localStorage.getItem("ltx_boss_key") || "Escape"; }
+  function enterBoss(){ origTitle = document.title; document.title = "GIPHY - Be Animated"; buildGiphyGrid(); window.addEventListener("ltx-build-boss",buildGiphyGrid); document.getElementById("ltx-boss-scr").style.display = "block"; }
+  function exitBoss(){ document.title = origTitle; document.getElementById("ltx-boss-scr").style.display = "none"; }
+  document.getElementById("ltx-boss-go").onclick = enterBoss; document.getElementById("ltx-boss-mock").onclick=function(e){if(e.target.textContent.trim()==="GIPHY")window.open("https:"+"//"+"://giphy.com","_blank");};
+  document.getElementById("ltx-boss-back").onclick = exitBoss;
+  document.getElementById("ltx-boss-cfg").onclick = function(){
+    var cur = getKey();
+    var nk = prompt("請輸入一鍵偽裝 Fast Key（例如：Escape、q、b、F9，目前為：" + cur + "）\n若想自訂 Giphy 截圖 JPG，請在下一窗選擇圖片：", cur);
+    if (nk && nk.trim()) { localStorage.setItem("ltx_boss_key", nk.trim()); alert("✅ 已將偽裝快捷鍵設為：【" + nk.trim() + "】"); }
+    if (confirm("是否要選擇一張本機 JPG 圖片取代動態 Giphy 首頁？（按取消則維持官方仿生動圖首頁）")) { document.getElementById("ltx-boss-file").click(); }
+  };
+  document.getElementById("ltx-boss-file").onchange = function(ev){
+    var f = ev.target.files && ev.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(re){ localStorage.setItem("ltx_boss_jpg", re.target.result); var im = document.getElementById("ltx-boss-img"); im.src = re.target.result; alert("✅ 已套用自訂偽裝 JPG！"); };
+    r.readAsDataURL(f);
+  };
   document.addEventListener("keydown", function(e){
-    if(isCapturing) return;
-    var s = document.getElementById("ltx-boss-scr");
-    if(s && s.style.display === "block" && e.key === "Enter" && e.target && e.target.tagName === "INPUT"){
+    var tag = (e.target && e.target.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key && e.key.toLowerCase() === getKey().toLowerCase()) {
       e.preventDefault();
-      renderFakeGrid(true);
-      return;
+      var scr = document.getElementById("ltx-boss-scr");
+      if (scr.style.display === "block") exitBoss(); else enterBoss();
     }
-    var savedK = localStorage.getItem(KSTORE) || "Escape";
-    if(!matchCombo(e, savedK)) return;
-    if(e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") && !(s && s.contains(e.target))){
-      return;
-    }
-    e.preventDefault();
-    e.stopImmediatePropagation();
-    var isOn = s && s.style.display === "block";
-    setBoss(!isOn, false);
-  }, true);
-
-  var lastTwoTap = 0;
-  document.addEventListener("touchstart", function(e){
-    if(e.touches && e.touches.length === 2){
-      var now = Date.now();
-      if(now - lastTwoTap < 800){
-        var s = document.getElementById("ltx-boss-scr");
-        setBoss(!(s && s.style.display === "block"), false);
-      }
-      lastTwoTap = now;
-    }
-  }, { passive: true });
+  });
 })();
 </script>
-<style id="ltx-boss-mobile-fix">
-@media (max-width: 768px) {
-  body { padding-top: 28px !important; }
-  #ltx-boss-bar {
-    top: 3px !important;
-    right: 6px !important;
-    bottom: auto !important;
-    padding: 1px 4px !important;
-    gap: 2px !important;
-  }
-  #ltx-boss-go { font-size: 10px !important; padding: 1px 3px !important; }
-  #ltx-boss-cfg { font-size: 10px !important; padding: 1px 3px !important; }
-}
-.topbar{flex-wrap:nowrap !important;gap:5px !important;padding:8px 10px !important;}.topbar .search-box{flex:1 1 150px !important;min-width:130px !important;max-width:230px !important;}.topbar .btn,.topbar .sel{padding:5px 8px !important;font-size:12px !important;white-space:nowrap !important;flex-shrink:0 !important;}#ltx-boss-btn,#ltx-boss-cfg{display:inline-flex !important;align-items:center !important;flex-shrink:0 !important;white-space:nowrap !important;}</style>
+<script id="ltx-boss-bind">document.addEventListener("click",function(e){if(e.target.closest("#ltx-boss-go")){var s=document.getElementById("ltx-boss-scr");if(s){document.title="GIPHY - Be Animated";s.style.display="block";var g=document.getElementById("ltx-boss-grid");if(g&&!g.children.length)var g=document.getElementById("ltx-boss-grid");if(g&&!g.children.length){var ids=["0Xs5vNKTIQhHMFCj6N","BMxOZhVsESRIxnZIqB","pyzQbVG3lAiZzkDmEB","n6R7bbE1ac583EWf7w","ybnrXkdf8jAxIkMuwr","IxlGYFKS2R4zJhN0NU","u0fTwdR8nhFVAaRnI8","Zl7u48zLVFgLpRwq6f","ji6zzUZwNIuLS","lCWrapb1NB7HV66LHw","lKus3q9xoizGnaKUkv","X7Bckr1JaJS1opWTzO"],hs=["220px","175px","215px","185px","195px","230px","210px","180px","205px","190px","225px","195px"];ids.forEach(function(id,i){var b=document.createElement("div");b.style.cssText="break-inside:avoid;margin-bottom:12px;height:"+hs[i]+";border-radius:6px;overflow:hidden;background:#1e293b";var m=document.createElement("img");m.referrerPolicy="no-referrer";m.style.cssText="width:100%;height:100%;object-fit:cover;display:block";m.src="https:"+"//"+"://giphy.com"+id+"/200w.gif";b.appendChild(m);g.appendChild(b);});}}}else if(e.target.closest("#ltx-boss-back")){document.getElementById("ltx-boss-scr").style.display="none";}else if(e.target.closest("#ltx-boss-cfg")){var k=localStorage.getItem("ltx_boss_key")||"Escape";var nk=prompt("請輸入偽裝快捷鍵 (目前:"+k+"):",k);if(nk&&nk.trim())localStorage.setItem("ltx_boss_key",nk.trim());}},true);document.addEventListener("keydown",function(e){var k=(localStorage.getItem("ltx_boss_key")||"Escape").toLowerCase();if(e.key&&e.key.toLowerCase()===k&&!["INPUT","TEXTAREA"].includes((e.target||{}).tagName)){e.preventDefault();e.stopImmediatePropagation();var s=document.getElementById("ltx-boss-scr");if(s){var on=s.style.display==="block";s.style.display=on?"none":"block";if(!on)document.title="GIPHY - Be Animated";}}},true);</script>
 <style id="ltx-ui-polish-css">
 #ltx-boss-go{display:none !important;}
 .topbar{display:flex !important;flex-wrap:nowrap !important;align-items:center !important;gap:5px !important;padding:8px 12px !important;}
