@@ -784,6 +784,24 @@ window.addEventListener("load", function() {
   }, { passive: true });
 })();
 </script>
+<script id="ltx-cdn-auto-heal">
+(function(){
+  if(window.__LTX_CDN_HEAL__) return; window.__LTX_CDN_HEAL__ = true;
+  document.addEventListener('error', function(e){
+    var img = e.target;
+    if(!img || img.tagName !== 'IMG') return;
+    var rawSrc = img.getAttribute('data-orig-src') || img.src || '';
+    if(!rawSrc || rawSrc.indexOf('http') !== 0) return;
+    img.setAttribute('data-orig-src', rawSrc);
+    var tries = parseInt(img.getAttribute('data-retry-cnt') || '0', 10);
+    if(tries >= 3) return;
+    tries++;
+    img.setAttribute('data-retry-cnt', String(tries));
+    var sep = rawSrc.indexOf('?') >= 0 ? '&' : '?';
+    setTimeout(function(){ img.src = rawSrc + sep + '_r=' + tries + '_' + Date.now(); }, tries * 1800);
+  }, true);
+})();
+</script>
 </body></html>
 <style id="ltx-perf-css">
 .card {
