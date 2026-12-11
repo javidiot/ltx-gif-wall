@@ -127,87 +127,76 @@ initFilters();resetAndRender();
 
 
 <script id="ltx-sort-script">
-window.addEventListener("load", function() {
+window.addEventListener("load", function(){
   if (document.getElementById("ltx-sort-bar")) return;
   const allBtn = Array.from(document.querySelectorAll("button")).find(b => b.textContent && b.textContent.trim() === "全部");
   const dp = allBtn || Array.from(document.querySelectorAll("button")).find(b => b.textContent && b.textContent.includes("unknown date"));
   if (!dp) return;
-
-  const uPill = Array.from(document.querySelectorAll("button")).find(b => b.textContent && b.textContent.includes("unknown date"));
-  if (uPill && uPill.parentElement) uPill.parentElement.appendChild(uPill);
-
+  const sPill = Array.from(document.querySelectorAll("button")).find(b => b.textContent && b.textContent.includes("(unknown date)"));
+  if (sPill && sPill.parentElement) sPill.parentElement.appendChild(sPill);
   const bar = document.createElement("div");
   bar.id = "ltx-sort-bar";
-  bar.innerHTML = '<button class="active" data-m="date-desc">日期(倒序)</button><button data-m="date-asc">日期(順序)</button><button data-m="name-asc">名字(A-Z)</button><button data-m="name-desc">名字(Z-A)</button><button data-m="code-asc">番號(A-Z)</button><button data-m="code-desc">番號(Z-A)</button><button id="ltxRnd" data-m="random">隨機</button><button id="ltx-fav-bak-btn">💾 收藏備份</button>';
+  bar.innerHTML = `<button data-m="date-desc">日期(倒序)</button><button data-m="date-asc">日期(順序)</button><button data-m="name-asc">名字(A-Z)</button><button data-m="name-desc">名字(Z-A)</button><button data-m="code-asc">番號(A-Z)</button><button data-m="code-desc">番號(Z-A)</button><button class="active" data-m="random">隨機</button><button id="ltx-fav-bak-btn">💾 收藏備份</button>`;
   if (dp.parentElement && dp.parentElement.parentElement) dp.parentElement.parentElement.appendChild(bar);
   else dp.parentElement.insertAdjacentElement("afterend", bar);
-
   let masterBackup = null;
-
-  const parseT = (t) => {
-    let act = "", cd = ""; const d = t.indexOf("·");
-    if (d >= 0) {
-      const r = t.substring(d + 1).trim();
+  function getNormDate(it){
+    let d = String(it.date || "").trim();
+    if (!d || d === "unknown date"){
+      const m = String(it.title || "").match(/(\d{4}-\d{1,2}-\d{1,2})/);
+      if (m) d = m[1];
+    }
+    const p = d.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (p) return p[1] + "-" + p[2].padStart(2, "0") + "-" + p[3].padStart(2, "0");
+    return "";
+  }
+  function parseT(t){
+    let act = t, code = ""; const i = t.indexOf("·");
+    if (i !== -1){
+      const r = t.substring(i + 1).trim();
       const op = r.lastIndexOf("("), cp = r.lastIndexOf(")");
-      if (op > 0 && cp > op) { act = r.substring(0, op).trim(); cd = r.substring(op + 1, cp).trim().toUpperCase(); }
+      if (op !== -1 && cp > op){ act = r.substring(0, op).trim(); code = r.substring(op + 1, cp).trim().toUpperCase(); }
       else { act = r; }
     }
-    return { act: act, cd: cd };
-  };
-
-  function getTargetArray() {
-    if (typeof GIF_DATA !== "undefined" && Array.isArray(GIF_DATA)) return GIF_DATA;
-    if (typeof allData !== "undefined" && Array.isArray(allData)) return allData;
+    return { act, code };
+  }
+  function getTargetArray(){
     if (typeof DATA !== "undefined" && Array.isArray(DATA)) return DATA;
+    if (typeof GIF_DATA !== "undefined" && Array.isArray(GIF_DATA)) return GIF_DATA;
     return null;
   }
-
   bar.querySelectorAll("button").forEach(btn => {
-    btn.addEventListener("click", function() {
+    btn.addEventListener("click", function(){
       const arr = getTargetArray();
       if (!arr) return;
-      if (!masterBackup) {
-        arr.forEach((it, idx) => { it._oi = idx; });
-        masterBackup = arr.slice();
-      }
-
+      if (!masterBackup){ arr.forEach((it, idx) => { it._oi = idx; }); masterBackup = arr.slice(); }
       bar.querySelectorAll("button").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       const m = btn.dataset.m;
-      const rnd = document.getElementById("ltxRnd");
-
+      const rad = document.getElementById("ltxRad");
       let sorted = [];
-      if (m === "random") {
-        let seen = new Set(JSON.parse(localStorage.getItem("ltx_pure_deck_v11") || "[]"));
-        let un = masterBackup.filter(it => !seen.has(it.url));
-        if (un.length === 0) { seen.clear(); un = masterBackup.slice(); }
-        for (let i = un.length - 1; i > 0; i--) {
-          const b = new Uint32Array(1); window.crypto.getRandomValues(b);
-          const j = b.at(0) % (i + 1);
-          const tmp = un.at(i); un.splice(i, 1, un.at(j)); un.splice(j, 1, tmp);
-        }
-        const picked = un.slice(0, 16);
-        picked.forEach(it => seen.add(it.url));
-        localStorage.setItem("ltx_pure_deck_v11", JSON.stringify(Array.from(seen)));
-        if (rnd) rnd.textContent = "隨機 (" + Math.max(0, un.length - picked.length) + "/" + masterBackup.length + ")";
-        const pickedSet = new Set(picked.map(x => x.url));
-        const rest = masterBackup.filter(x => !pickedSet.has(x.url));
-        sorted = picked.concat(rest);
+      if (m === "random"){
+        const ss = masterBackup.slice();
+        for (let i = ss.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [ss[i], ss[j]] = [ss[j], ss[i]]; }
+        sorted = ss;
+        if (rad) rad.textContent = "隨機 (" + ss.length + ")";
       } else {
-        if (rnd) rnd.textContent = "隨機";
-        sorted = masterBackup.slice().sort((ia, ib) => {
-          const pa = parseT(String(ia.title || "")), pb = parseT(String(ib.title || ""));
-          if (m === "date-desc") return (ib.date === "unknown date" ? "0000" : ib.date).localeCompare(ia.date === "unknown date" ? "0000" : ia.date) || ia._oi - ib._oi;
-          if (m === "date-asc") return (ia.date === "unknown date" ? "0000" : ia.date).localeCompare(ib.date === "unknown date" ? "0000" : ib.date) || ib._oi - ia._oi;
-          if (m === "name-asc" || m === "name-desc") { if (!pa.act && !pb.act) return ia._oi - ib._oi; if (!pa.act) return 1; if (!pb.act) return -1; const c = pa.act.localeCompare(pb.act, "ja"); return m === "name-asc" ? c : -c; }
-          if (m === "code-asc" || m === "code-desc") { if (!pa.cd && !pb.cd) return ia._oi - ib._oi; if (!pa.cd) return 1; if (!pb.cd) return -1; const c = pa.cd.localeCompare(pb.cd, "en", { numeric: true }); return m === "code-asc" ? c : -c; }
-          return ia._oi - ib._oi;
+        if (rad) rad.textContent = "順序";
+        sorted = masterBackup.slice().sort((a, b) => {
+          const da = getNormDate(a), db = getNormDate(b);
+          const pa = parseT(String(a.title || "")), pb = parseT(String(b.title || ""));
+          if (m === "date-desc"){ if (!da && !db) return a._oi - b._oi; if (!da) return 1; if (!db) return -1; return db !== da ? db.localeCompare(da) : (a._oi - b._oi); }
+          if (m === "date-asc"){ if (!da && !db) return a._oi - b._oi; if (!da) return 1; if (!db) return -1; return da !== db ? da.localeCompare(db) : (a._oi - b._oi); }
+          if (m === "name-asc" || m === "name-desc"){ if (!pa.act && !pb.act) return a._oi - b._oi; if (!pa.act) return 1; if (!pb.act) return -1; const c = pa.act.localeCompare(pb.act, "ja"); return c !== 0 ? (m === "name-asc" ? c : -c) : (a._oi - b._oi); }
+          if (m === "code-asc" || m === "code-desc"){ if (!pa.code && !pb.code) return a._oi - b._oi; if (!pa.code) return 1; if (!pb.code) return -1; const c = pa.code.localeCompare(pb.code, "en", { numeric: true }); return c !== 0 ? (m === "code-asc" ? c : -c) : (a._oi - b._oi); }
+          return a._oi - b._oi;
         });
       }
-
       arr.length = 0;
       sorted.forEach(item => arr.push(item));
-      if (allBtn) allBtn.click();
+      if (typeof window.__RENDERED_URLS !== "undefined" && window.__RENDERED_URLS.clear) window.__RENDERED_URLS.clear();
+      const curCat = document.querySelector(".pill.active, .tag.active, button.active[data-cat]") || allBtn;
+      if (curCat) curCat.click();
       btn.classList.add("active");
     });
   });
