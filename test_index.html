@@ -179,17 +179,17 @@ window.addEventListener("load", function() {
       let sorted = [];
       if (m === "random") {
         let seen = new Set(JSON.parse(localStorage.getItem("ltx_pure_deck_v11") || "[]"));
-        let un = masterBackup.filter(it => !seen.has(it.url));
+        let un = masterBackup.slice();
         if (un.length === 0) { seen.clear(); un = masterBackup.slice(); }
         for (let i = un.length - 1; i > 0; i--) {
           const b = new Uint32Array(1); window.crypto.getRandomValues(b);
           const j = b.at(0) % (i + 1);
           const tmp = un.at(i); un.splice(i, 1, un.at(j)); un.splice(j, 1, tmp);
         }
-        const picked = un.slice(0, 16);
+        const picked = un;
         picked.forEach(it => seen.add(it.url));
         localStorage.setItem("ltx_pure_deck_v11", JSON.stringify(Array.from(seen)));
-        if (rnd) rnd.textContent = "隨機 (" + Math.max(0, un.length - picked.length) + "/" + masterBackup.length + ")";
+        if (rnd) rnd.textContent = "隨機";
         const pickedSet = new Set(picked.map(x => x.url));
         const rest = masterBackup.filter(x => !pickedSet.has(x.url));
         sorted = picked.concat(rest);
@@ -918,10 +918,10 @@ window.addEventListener("load", function() {
       if(maxDate && normDate(arr[j]) === maxDate) todayList.push(arr[j]);
       else restList.push(arr[j]);
     }
-    var orderedToday = spread2D(todayList, []);
-    var tailCtx = orderedToday.slice(-10);
-    var orderedRest = spread2D(restList, tailCtx);
-    var combined = orderedToday.concat(orderedRest);
+    if(window.__LTX_SORT_MODE==="random"){var combined=spread2D(arr.slice(),[]);}
+    else{var byDate={};arr.forEach(function(it){var d=normDate(it)||"unknown";(byDate[d]=byDate[d]||[]).push(it);});
+    var dates=Object.keys(byDate).sort().reverse();combined=[];var tail=[];
+    dates.forEach(function(d){var ordered=spread2D(byDate[d],tail);combined=combined.concat(ordered);tail=combined.slice(-10);});}
 
     arr.length = 0;
     for(var m = 0; m < combined.length; m++) arr.push(combined[m]);
