@@ -184,14 +184,6 @@
         "h":  492
     },
     {
-        "url":  "https://github.com/javidiot/ltx-gif-wall/releases/download/gif-assets/SONE-077-ltx-notme-_-00_22_42_696-00_22_51_823-seg1_liq_7_8s.webp",
-        "title":  "26-12-15 · 安達夕莉 (SONE-077)",
-        "link":  "https://mypikpak.com/s/VP4nXtUqbmDIbTPZKQ9QGeoMo2/AAAH5Oe8mQng4d39hmIVscs7o2_VP4/VP5uSK6pvlstMioCcCMjV_8zo2",
-        "date":  "2026-12-15",
-        "w":  800,
-        "h":  472
-    },
-    {
         "url":  "https://github.com/javidiot/ltx-gif-wall/releases/download/gif-assets/SONE-077-ltx-notme-_-01_25_38_799-01_25_45_282-seg2_liq_6_9s.webp",
         "title":  "26-12-15 · 安達夕莉 (SONE-077)",
         "link":  "https://mypikpak.com/s/VP4nXtUqbmDIbTPZKQ9QGeoMo2/AAAH5Oe8mQng4d39hmIVscs7o2_VP4/VP5uSK6pvlstMioCcCMjV_8zo2",
@@ -334,14 +326,6 @@
         "date":  "2026-12-15",
         "w":  800,
         "h":  535
-    },
-    {
-        "url":  "https://github.com/javidiot/ltx-gif-wall/releases/download/gif-assets/SONE-077-ltx-notme_00_22_42_696-00_22_51_823-seg1-ezgif_com-video-to-webp-converter.webp",
-        "title":  "26-12-15 · 安達夕莉 (SONE-077)",
-        "link":  "https://mypikpak.com/s/VP4nXtUqbmDIbTPZKQ9QGeoMo2/AAAH5Oe8mQng4d39hmIVscs7o2_VP4/VP5uSK6pvlstMioCcCMjV_8zo2",
-        "date":  "2026-12-15",
-        "w":  800,
-        "h":  450
     },
     {
         "url":  "https://github.com/javidiot/ltx-gif-wall/releases/download/gif-assets/MIDV-503_ltx-notme_02_19_39_517-02_19_46_007-seg1-ezgif_com-video-to-webp-converter.webp",
@@ -6477,5 +6461,13 @@
         "link":  "https://mypikpak.com/s/VP4nXtUqbmDIbTPZKQ9QGeoMo2/AAAH5Oe8mQng4d39hmIVscs7o2_VP4/VP5JPDkhBg-9P-E5NQ9y8E3fo2",
         "date":  "2026-11-01",
         "tag":  ""
+    },
+    {
+        "url":  "https://github.com/javidiot/ltx-gif-wall/releases/download/gif-assets/SONE-077-ltx-notme_00_22_42_696-00_22_51_823-seg1-ezgif_com-video-to-webp-converter.webp",
+        "title":  "26-12-15 · 安達夕莉 (SONE-077)",
+        "link":  "https://mypikpak.com/s/VP4nXtUqbmDIbTPZKQ9QGeoMo2/AAAH5Oe8mQng4d39hmIVscs7o2_VP4/VP5uSK6pvlstMioCcCMjV_8zo2",
+        "date":  "2026-12-15",
+        "w":  800,
+        "h":  450
     }
 ]
