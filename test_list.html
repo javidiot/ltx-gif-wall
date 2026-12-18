@@ -676,13 +676,13 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
 <script id="ltx-alias-search">
 (function(){
   if(window.__LTX_ALIAS_INIT__) return; window.__LTX_ALIAS_INIT__ = true;
-  var ALIAS_GROUPS = {"ほしのみゆ":["ほしのみゆ","星野美優"],"本郷愛":["本郷愛","二階堂夢"],"安齋らら":["安齋らら","RION","宇都宮しをん","宇都宫紫苑","RION-宇都宮しをん"],"木下ひまり":["木下ひまり","花沢ひまり","水卜麻衣奈 木下ひまり","美森あきら"],"北条麻妃":["北条麻妃","北條麻妃","つぼみ 晶エリー","新井エリー-大沢佑香","早乙女ルイ 成瀬心美 北条麻妃"],"深田えいみ":["深田えいみ","天海こころ"],"rio saika kawakita":["rio saika kawakita","河北彩花","河北彩伽","Rio Saika","Saika Kawakita"],"今永さな":["今永さな","松永さな"],"柚木ティナ":["柚木ティナ","Rio"],"古川ほのか":["古川ほのか","古乃ほの"],"天馬ゆい":["天馬ゆい","上川星空","宮沢ゆかり 天馬ゆい","星あめり"],"Nao-Satsuki":["Nao-Satsuki","彩月七緒","Nao·Satsuki","Nao Satsuki"],"miru":["miru","坂道みる","白岩冬萌 miru","愛弓りょう 夢実かなえ","浅野こころ 七ツ森りり 三田真鈴 miru","明日葉みつは 奥田咲 楓ふうあ 金松季歩 河北彩花","河北彩伽","本郷愛","二階堂夢","兒玉七海 小日向みゆう 榊原萌 神楽ももか 五条恋 田野憂"],"新名あみん":["新名あみん","天国るる"],"鷲尾めい":["鷲尾めい","筧ジュン"],"星宮菜奈":["星宮菜奈","河原かえで"],"百瀬あすか":["百瀬あすか","小栗操","紗々原ゆり 八乃つばさ 大浦真奈美 百瀬あすか","結城のの あおいれな 美波こづえ"],"橋本ありな":["橋本ありな","新ありな"],"山岸逢花":["山岸逢花","山岸あや花","伊藤舞雪 山岸逢花","水戸かな"],"市河明日菜":["市河明日菜","一ノ瀬綾乃"],"児玉れな":["児玉れな","三枝れい"],"三上悠亜":["三上悠亜","鬼頭桃菜","橋本ありな","新ありな","相沢みなみ","葵つかさ うんぱい 架乃ゆら 山手梨愛 miru","坂道みる","本郷愛","二階堂夢","小宵こなん"],"獣会":["獣会","kemonokai"],"森沢かな":["森沢かな","飯岡かなこ"],"楓カレン":["楓カレン","田中レモン","橋本ありな","新ありな"],"乙アリス":["乙アリス","水嶋アリス","美波沙耶 前乃菜々"],"美谷朱里":["美谷朱里","美谷朱音","山岸逢花","山岸あや花"],"uvul":["uvul","r_uvul"],"晶エリー":["晶エリー","新井エリー","大沢佑香"],"涼森れむ":["涼森れむ","Remu-Suzumori","Remu Suzumori"],"はまちゃん":["はまちゃん","HAYAMACHAN"],"宇野みれい":["宇野みれい","東雲みれい"],"Mio-Ishikawa":["Mio-Ishikawa","石川澪","Mio Ishikawa"],"永井みひな":["永井みひな","三比菜々美","あずみひな","みひな"]}; var TERM_TO_GROUP = {};
-  Object.keys(ALIAS_GROUPS).forEach(function(g){ ALIAS_GROUPS[g].forEach(function(t){ TERM_TO_GROUP[t.toLowerCase()] = ALIAS_GROUPS[g]; }); });
+  var ALIAS_GROUPS = {"ほしのみゆ":["ほしのみゆ","星野美優"],"本郷愛":["本郷愛","二階堂夢"],"安齋らら":["安齋らら","RION","宇都宮しをん","宇都宫紫苑","RION-宇都宮しをん"],"木下ひまり":["木下ひまり","花沢ひまり","美森あきら"],"北条麻妃":["北条麻妃","北條麻妃","新井エリー-大沢佑香"],"深田えいみ":["深田えいみ","天海こころ"],"rio saika kawakita":["rio saika kawakita","河北彩花","河北彩伽","Rio Saika","Saika Kawakita"],"今永さな":["今永さな","松永さな"],"柚木ティナ":["柚木ティナ","Rio"],"古川ほのか":["古川ほのか","古乃ほの"],"天馬ゆい":["天馬ゆい","上川星空","星あめり"],"Nao-Satsuki":["Nao-Satsuki","彩月七緒","Nao·Satsuki","Nao Satsuki"],"miru":["miru","坂道みる"],"新名あみん":["新名あみん","天国るる"],"鷲尾めい":["鷲尾めい","筧ジュン"],"星宮菜奈":["星宮菜奈","河原かえで"],"百瀬あすか":["百瀬あすか","小栗操"],"橋本ありな":["橋本ありな","新ありな"],"山岸逢花":["山岸逢花","山岸あや花","水戸かな"],"市河明日菜":["市河明日菜","一ノ瀬綾乃"],"児玉れな":["児玉れな","三枝れい"],"三上悠亜":["三上悠亜","鬼頭桃菜","相沢みなみ","小宵こなん"],"獣会":["獣会","kemonokai"],"森沢かな":["森沢かな","飯岡かなこ"],"楓カレン":["楓カレン","田中レモン"],"乙アリス":["乙アリス","水嶋アリス"],"美谷朱里":["美谷朱里","美谷朱音"],"uvul":["uvul","r_uvul"],"晶エリー":["晶エリー","新井エリー","大沢佑香"],"涼森れむ":["涼森れむ","Remu-Suzumori","Remu Suzumori"],"はまちゃん":["はまちゃん","HAYAMACHAN"],"宇野みれい":["宇野みれい","東雲みれい"],"Mio-Ishikawa":["Mio-Ishikawa","石川澪","Mio Ishikawa"],"永井みひな":["永井みひな","三比菜々美","あずみひな","みひな"]}; var TERM_TO_GROUP = {};
+  Object.keys(ALIAS_GROUPS).forEach(function(g){ ALIAS_GROUPS[g].forEach(function(t){ var tl=t.toLowerCase(); if(!TERM_TO_GROUP[tl]) TERM_TO_GROUP[tl] = ALIAS_GROUPS[g]; }); });
   window.__LTX_GET_ALIASES__ = function(q){
     if(!q) return null; var ql = q.trim().toLowerCase(); if(ql.length < 2) return null;
     if(TERM_TO_GROUP[ql]) return TERM_TO_GROUP[ql];
-    var ks = Object.keys(TERM_TO_GROUP);
-    for(var i=0;i<ks.length;i++){ if(ks[i].length >= 2 && (ks[i] === ql || (ql.length >= 3 && ks[i].indexOf(ql) >= 0))) return TERM_TO_GROUP[ks[i]]; }
+    var toks = ql.split(/[\s\(\)\uFF08\uFF09\/]+/).filter(Boolean);
+    for(var i=0;i<toks.length;i++){ if(TERM_TO_GROUP[toks[i]]) return TERM_TO_GROUP[toks[i]]; }
     return null;
   };
   function hookList(){
@@ -697,7 +697,7 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
         el.textContent = '🔄 別名互通：' + grp.slice(0, 4).join(' ⇄ ');
       }
       LIST.forEach(function(it){
-        if(grp && it._aliasStr && it._aliasStr.toLowerCase().indexOf(val.toLowerCase()) >= 0){ it.a = it._origA + ' [' + val + ']'; }
+        if(grp && it._aliasStr && grp.some(function(t){ return t.toLowerCase() === val.toLowerCase(); }) && it._aliasStr.split(' ').some(function(t){ return grp.indexOf(t) >= 0; })){ it.a = it._origA + ' [' + val + ']'; }
         else if(it._origA){ it.a = it._origA; }
       });
     }, true);
@@ -705,3 +705,8 @@ fetch("cat_data.json?t=" + Date.now()).then(function(r){ return r.ok ? r.json() 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', hookList); else hookList();
 })();
 </script>
+
+<script id="ltx-new-badge">(function(){if(window.__LTX_NEW__)return;window.__LTX_NEW__=true;function dates(){try{var ds=[...new Set(LIST.map(function(x){return x.u;}).filter(Boolean))].sort().reverse();return ds.slice(0,2);}catch(e){return[];}}
+function scan(){var ds=dates();if(!ds.length)return;document.querySelectorAll('#grid .card').forEach(function(c){if(c.dataset.newDone)return;var txt=c.textContent;var hit=ds.some(function(d){return txt.indexOf(d)>=0;});if(hit){c.dataset.newDone='1';var b=document.createElement('span');b.textContent='NEW';b.style.cssText='background:#ec4899;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:99px;margin-left:6px';var top=c.querySelector('.c-top')||c;top.appendChild(b);}});}
+function boot(){var g=document.getElementById('grid');if(g)new MutationObserver(scan).observe(g,{childList:true});scan();setTimeout(scan,300);setTimeout(scan,1200);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();})();</script>
