@@ -1132,12 +1132,6 @@ function ltxFilterTag(tag, btn){
     var ql = q.trim().toLowerCase();
     if(ql.length < 2) return null;
     if(lookup[ql]) return lookup[ql];
-    for(var i=0;i<ALIAS_GROUPS.length;i++){
-      var g = ALIAS_GROUPS[i];
-      for(var j=0;j<g.length;j++){
-        if(g[j].toLowerCase().indexOf(ql) !== -1) return g;
-      }
-    }
     return null;
   }
   function enrichItems(arr, fields){
@@ -1147,7 +1141,7 @@ function ltxFilterTag(tag, btn){
       var txt = fields.map(function(f){ return String(it[f] || ""); }).join(" ").toLowerCase();
       var extra = [];
       ALIAS_GROUPS.forEach(function(g){
-        var hit = g.some(function(n){ var nl=n.toLowerCase(); if(nl.length<3) return false; var idx=txt.indexOf(nl); if(idx===-1) return false; var before=idx===0?" ":txt[idx-1]; var after=idx+nl.length>=txt.length?" ":txt[idx+nl.length]; return !/[a-z0-9]/.test(before) && !/[a-z0-9]/.test(after); });
+        var hit = g.some(function(n){ var nl=n.toLowerCase(); if(nl.length<3) return false; var idx=txt.indexOf(nl); if(idx===-1) return false; var b=idx===0?" ":txt[idx-1]; var a=idx+nl.length>=txt.length?" ":txt[idx+nl.length]; return !/[a-z0-9]/.test(b) && !/[a-z0-9]/.test(a); });
         if(hit){ g.forEach(function(n){ if(txt.indexOf(n.toLowerCase()) === -1) extra.push(n); }); }
       });
       if(extra.length){
