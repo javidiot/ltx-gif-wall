@@ -791,7 +791,18 @@ window.addEventListener("load", function() {
   }, true);
 })();
 </script>
-</body></html>
+<style>.wall>*:hover,#wall>*:hover{transform:none!important}.wall>*:hover::after,#wall>*:hover::after{content:none!important}.item:hover .overlay{opacity:0!important}img{content-visibility:auto}</style>
+<script>document.addEventListener('DOMContentLoaded',function(){new MutationObserver(function(){document.querySelectorAll('img:not([data-lz])').forEach(function(img){img.dataset.lz=1;img.loading='lazy';img.decoding='async';});}).observe(document.body,{childList:true,subtree:true});});</script><!--ltx-perf-override-start-->
+<style id="ltx-perf-override">
+*{transition:none!important;animation:none!important}
+.header-wrap,.topbar,#ltx-sort-bar{backdrop-filter:none!important}
+#wall>*:hover,#wall .item:hover{transform:none!important;filter:none!important}
+#wall:hover>*:not(:hover),#wall:hover .item:not(:hover){filter:none!important;opacity:1!important}
+#wall>*::after,#wall .item::after{content:none!important;box-shadow:none!important}
+.item:hover .overlay{opacity:0!important}
+.item{content-visibility:auto;contain-intrinsic-size:auto 220px}
+</style>
+<!--ltx-perf-override-end--></body></html>
 <style id="ltx-perf-css">
 .card {
   content-visibility: visible;
